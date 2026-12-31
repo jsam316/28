@@ -3,6 +3,7 @@ import type { BotDifficulty } from '@twenty-eight/engine';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import { loadJSON, saveJSON } from '../utils/storage';
 import { type SavedLocalGame, clearSavedLocalGame, loadSavedLocalGame } from '../hooks/useLocalGame';
+import { LicensesPanel } from './LicensesPanel';
 import { RulesPanel } from './RulesPanel';
 import { SoundToggle } from './SoundToggle';
 import { PlayingCard } from './Card';
@@ -31,6 +32,8 @@ export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
   const [saved, setSaved] = useState<SavedLocalGame | null>(() => loadSavedLocalGame());
   const [showRules, setShowRules] = useState(false);
   const closeRules = useCallback(() => setShowRules(false), []);
+  const [showLicenses, setShowLicenses] = useState(false);
+  const closeLicenses = useCallback(() => setShowLicenses(false), []);
   const online = useOnlineStatus();
 
   useEffect(() => {
@@ -139,8 +142,14 @@ export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
       <p className="version-line">
         Version {__APP_VERSION__} · build {__BUILD_SHA__} · {__BUILD_DATE__}
       </p>
+      <p className="version-line">
+        <button type="button" className="btn-link" onClick={() => setShowLicenses(true)}>
+          Acknowledgements
+        </button>
+      </p>
 
       {showRules && <RulesPanel onClose={closeRules} />}
+      {showLicenses && <LicensesPanel onClose={closeLicenses} />}
     </div>
   );
 }

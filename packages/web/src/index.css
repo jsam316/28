@@ -1182,6 +1182,31 @@ h3 {
   color: #fff;
 }
 
+/* ---------- Acknowledgements ---------- */
+
+.license {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.license summary {
+  cursor: pointer;
+  padding: 0.6rem 0;
+}
+
+.license-use {
+  display: block;
+  font-size: 0.8rem;
+  color: #a9b8b0;
+}
+
+.license pre {
+  margin: 0 0 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
 /* ---------- Resume ---------- */
 
 .resume-section {

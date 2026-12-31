@@ -25,6 +25,8 @@ A web app for **28 (Twenty-Eight)**, the card game played across Kerala.
   your name, difficulty and base-card choice are remembered.
 - **Keyboard** — Tab/Enter on every control, `1`–`8` play the matching card, `T` calls for trump,
   and a screen-reader live region announces each event.
+- **Acknowledgements** — the licenses of the bundled font and libraries, linked at the foot of the
+  home screen (`LicensesPanel.tsx`; add an entry when a new runtime dependency ships).
 - **Version line and updates** — the home screen shows the version, commit and build date. An
   open tab checks for a new build every hour: on the home screen it reloads itself, mid-game it
   offers a Reload button so a hand is never interrupted (a solo game resumes after the reload).
