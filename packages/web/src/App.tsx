@@ -47,7 +47,8 @@ export default function App() {
 
   return (
     <>
-      <UpdateToast canAutoReload={screen.kind === 'home'} />
+      {/* The iOS app is updated by the App Store, never by itself. */}
+      {!__IOS_APP__ && <UpdateToast canAutoReload={screen.kind === 'home'} />}
       <Screens screen={screen} setScreen={setScreen} />
     </>
   );

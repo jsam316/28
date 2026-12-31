@@ -31,6 +31,12 @@ export const TOTAL_POINTS = 28;
 // that will not follow the rules it shows.
 export const PROTOCOL_VERSION = 6;
 
+// The oldest client protocol the server still plays with. App Store players
+// update when they choose, so installed apps lag behind the server: keep this
+// as low as the server can honestly support, and raise it only when an older
+// app would play by the wrong rules. Anyone below it is asked to update.
+export const MIN_CLIENT_PROTOCOL = 6;
+
 export function cardId(card: Card): string {
   return `${card.rank}${card.suit}`;
 }

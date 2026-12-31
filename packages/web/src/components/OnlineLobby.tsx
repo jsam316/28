@@ -31,7 +31,7 @@ export function OnlineLobby({ name, onJoined, onExit }: OnlineLobbyProps) {
 
   return (
     <div className="home">
-      <h1>28 &middot; Online</h1>
+      <h1>{__IOS_APP__ ? 'Online' : '28 · Online'}</h1>
       <p className="subtitle">Playing as {name}</p>
 
       <div className="home-section">

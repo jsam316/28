@@ -2,7 +2,7 @@ import http from 'node:http';
 import express from 'express';
 import cors from 'cors';
 import { Server, type Socket } from 'socket.io';
-import { PROTOCOL_VERSION, type Seat } from '@twenty-eight/engine';
+import { MIN_CLIENT_PROTOCOL, PROTOCOL_VERSION, type Seat } from '@twenty-eight/engine';
 import { RoomStore, findOpenSeat, touch } from './rooms.js';
 import { Counter, SlidingWindow, TokenBucket } from './limits.js';
 import {
@@ -64,15 +64,20 @@ export const DEFAULT_ORIGINS = [
   'http://localhost:4173',
 ];
 
+// The iOS app serves its bundled pages from this origin. It is always allowed,
+// even when CLIENT_ORIGIN replaces the list of websites.
+export const APP_ORIGIN = 'capacitor://localhost';
+
 export function configFromEnv(env: NodeJS.ProcessEnv = process.env): ServerConfig {
   const num = (name: string, fallback: number) => {
     const v = Number(env[name]);
     return Number.isFinite(v) && v > 0 ? v : fallback;
   };
   return {
-    origins: env.CLIENT_ORIGIN
-      ? env.CLIENT_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean)
-      : DEFAULT_ORIGINS,
+    origins: [
+      ...(env.CLIENT_ORIGIN ? env.CLIENT_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean) : DEFAULT_ORIGINS),
+      APP_ORIGIN,
+    ],
     // Render sets RENDER=true and sits in front of the app as a proxy.
     trustProxy: env.TRUST_PROXY ? env.TRUST_PROXY === 'true' : env.RENDER === 'true',
     commit: (env.RENDER_GIT_COMMIT ?? env.GIT_COMMIT ?? 'unknown').slice(0, 7),
@@ -114,7 +119,7 @@ export function createGameServer(config: ServerConfig) {
   app.use(cors({ origin: config.origins }));
   app.get('/health', (_req, res) => {
     res.setHeader('Cache-Control', 'no-store');
-    res.json({ ok: true, protocol: PROTOCOL_VERSION, commit: config.commit });
+    res.json({ ok: true, protocol: PROTOCOL_VERSION, minProtocol: MIN_CLIENT_PROTOCOL, commit: config.commit });
   });
   app.use((_req, res) => res.status(404).json({ error: 'Not found' }));
 
@@ -175,6 +180,12 @@ export function createGameServer(config: ServerConfig) {
     socket.on('room:join', (raw: unknown) => {
       try {
         const payload = asObject(raw);
+        // Refuse a client too old to play by the current rules before it takes
+        // a seat. Builds from before this check send no version.
+        if (typeof payload.protocol === 'number' && payload.protocol < MIN_CLIENT_PROTOCOL) {
+          socket.emit('room:outdated', { minProtocol: MIN_CLIENT_PROTOCOL });
+          return;
+        }
         const code = parseRoomCode(payload.roomCode);
         if (!code) return fail('That is not a valid room code.');
         const playerId = parsePlayerId(payload.playerId);
@@ -217,7 +228,7 @@ export function createGameServer(config: ServerConfig) {
         data.roomCode = code;
         data.seat = seat;
         socket.join(code);
-        socket.emit('room:joined', { roomCode: code, seat, protocol: PROTOCOL_VERSION, commit: config.commit });
+        socket.emit('room:joined', { roomCode: code, seat, protocol: PROTOCOL_VERSION, minProtocol: MIN_CLIENT_PROTOCOL, commit: config.commit });
         broadcastRoom(io, room);
         // A returning human takes back a seat a bot may have been playing.
         scheduleBots(io, room);

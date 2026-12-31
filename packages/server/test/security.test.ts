@@ -4,8 +4,8 @@
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { io as connect, type Socket } from 'socket.io-client';
-import type { PlayerView } from '@twenty-eight/engine';
-import { type ServerConfig, configFromEnv, createGameServer } from '../src/app.js';
+import { MIN_CLIENT_PROTOCOL, PROTOCOL_VERSION, type PlayerView } from '@twenty-eight/engine';
+import { APP_ORIGIN, type ServerConfig, configFromEnv, createGameServer } from '../src/app.js';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -86,6 +86,45 @@ before(async () => {
 after(async () => {
   for (const s of open) s.close();
   await server.close();
+});
+
+describe('iOS app clients', () => {
+  it('always allows the app origin, with or without CLIENT_ORIGIN', async () => {
+    assert.ok(configFromEnv({}).origins.includes(APP_ORIGIN));
+    const custom = configFromEnv({ CLIENT_ORIGIN: 'https://example.com' });
+    assert.deepEqual(custom.origins, ['https://example.com', APP_ORIGIN]);
+
+    const strict = createGameServer(custom);
+    const port = await strict.listen(0);
+    try {
+      const allowed = async (origin: string) =>
+        (await fetch(`http://127.0.0.1:${port}/health`, { headers: { Origin: origin } })).headers.get('access-control-allow-origin');
+      assert.equal(await allowed(APP_ORIGIN), APP_ORIGIN);
+      assert.equal(await allowed('https://evil.example'), null);
+    } finally {
+      await strict.close();
+    }
+  });
+
+  it('asks a client that is too old to update, without giving it a seat', async () => {
+    const s = await client();
+    const outdated = once<{ minProtocol: number }>(s, 'room:outdated');
+    const joined = once(s, 'room:joined', 300);
+    const room = code();
+    s.emit('room:join', { roomCode: room, name: 'Old', playerId: pid('old'), create: true, protocol: MIN_CLIENT_PROTOCOL - 1 });
+    assert.equal((await outdated)?.minProtocol, MIN_CLIENT_PROTOCOL);
+    assert.equal(await joined, null);
+    assert.equal(server.rooms.get(room), undefined);
+  });
+
+  it('seats a current client and tells it the oldest version still supported', async () => {
+    const s = await client();
+    const joined = once<{ protocol: number; minProtocol: number }>(s, 'room:joined');
+    s.emit('room:join', { roomCode: code(), name: 'New', playerId: pid('new'), create: true, protocol: PROTOCOL_VERSION });
+    const reply = await joined;
+    assert.equal(reply?.protocol, PROTOCOL_VERSION);
+    assert.equal(reply?.minProtocol, MIN_CLIENT_PROTOCOL);
+  });
 });
 
 describe('seat ownership', () => {

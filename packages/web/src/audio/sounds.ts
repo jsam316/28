@@ -12,9 +12,11 @@ class SoundPlayer {
   private ctx: AudioContext | null = null;
   private noiseBuffer: AudioBuffer | null = null;
   private listeners = new Set<Listener>();
-  private _muted: boolean = loadJSON<boolean>('muted', false);
+  // Read on first use, not on import: the iOS app loads its storage at startup.
+  private _muted: boolean | null = null;
 
   get muted(): boolean {
+    this._muted ??= loadJSON<boolean>('muted', false);
     return this._muted;
   }
 
@@ -26,7 +28,7 @@ class SoundPlayer {
   }
 
   toggle() {
-    this.setMuted(!this._muted);
+    this.setMuted(!this.muted);
   }
 
   subscribe(listener: Listener): () => void {
@@ -34,14 +36,15 @@ class SoundPlayer {
     return () => this.listeners.delete(listener);
   }
 
-  // Call from a user gesture so the context is allowed to start.
+  // Call from a user gesture so the context is allowed to start. iOS also has
+  // an 'interrupted' state, after a phone call or a spell in the background.
   unlock() {
     const ctx = this.context();
-    if (ctx && ctx.state === 'suspended') void ctx.resume().catch(() => undefined);
+    if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') void ctx.resume().catch(() => undefined);
   }
 
   play(name: SoundName) {
-    if (this._muted) return;
+    if (this.muted) return;
     const ctx = this.context();
     if (!ctx || ctx.state !== 'running') return;
     try {
@@ -49,6 +52,11 @@ class SoundPlayer {
     } catch {
       // A failed effect must never break the game.
     }
+  }
+
+  // Coming back to the app: restart audio that was already in use.
+  resume() {
+    if (this.ctx) this.unlock();
   }
 
   private context(): AudioContext | null {
@@ -160,4 +168,7 @@ if (typeof window !== 'undefined') {
   const unlock = () => sounds.unlock();
   window.addEventListener('pointerdown', unlock, { passive: true });
   window.addEventListener('keydown', unlock);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') sounds.resume();
+  });
 }

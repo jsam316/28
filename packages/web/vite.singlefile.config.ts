@@ -6,6 +6,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 // used only to preview single-player mode as a shareable artifact. Not used
 // for the normal dev/production build.
 export default defineConfig({
+  define: { __IOS_APP__: 'false' },
   plugins: [react(), viteSingleFile()],
   build: {
     outDir: 'dist-singlefile',
