@@ -1,0 +1,10 @@
+{
+  "appId": "com.twentyeightgame.app",
+  "appName": "28",
+  "webDir": "dist-ios",
+  "backgroundColor": "#06170f",
+  "ios": {
+    "path": "ios",
+    "contentInset": "never"
+  }
+}

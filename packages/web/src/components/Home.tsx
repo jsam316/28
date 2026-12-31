@@ -140,7 +140,8 @@ export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
       </div>
 
       <p className="version-line">
-        Version {__APP_VERSION__} · build {__BUILD_SHA__} · {__BUILD_DATE__}
+        Version {__APP_VERSION__}
+        {!__IOS_APP__ && ` · build ${__BUILD_SHA__} · ${__BUILD_DATE__}`}
       </p>
       <p className="version-line">
         <button type="button" className="btn-link" onClick={() => setShowLicenses(true)}>

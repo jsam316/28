@@ -55,7 +55,7 @@ The server treats every client as potentially hostile, including scripted or AI-
 - **Hardened surfaces.** The site ships a strict Content Security Policy (scripts only from the
   site, network only to itself and the game server); the server sends `nosniff`, `DENY` framing
   and `no-referrer` headers and only allows the site's own origins by CORS
-  (`CLIENT_ORIGIN` overrides the default list).
+  (`CLIENT_ORIGIN` overrides the website list; the iOS app's origin is always allowed).
 - **Supply chain.** Workflows grant each job only the permissions it needs, pin every action to
   a full commit SHA and do not leave the checkout token behind. Installs follow the lockfile
   exactly (`npm ci`) and run no lifecycle scripts (`.npmrc`). CI verifies registry signatures,
@@ -74,7 +74,7 @@ The web app is built from `main` by GitHub Pages; the Socket.IO server is hosted
 does not understand (for example a trump chosen as a card rather than a suit) and the game then
 plays by the wrong rules. Every client checks the server's protocol version on joining a room and
 shows a red banner if they differ. To check what the server is running open `/health` on it
-(`{"ok":true,"protocol":6,"commit":"abc1234"}`); to update it, trigger **Manual Deploy → Deploy
+(`{"ok":true,"protocol":6,"minProtocol":6,"commit":"abc1234"}`); to update it, trigger **Manual Deploy → Deploy
 latest commit** in the Render dashboard if auto-deploy is off.
 
 - **Look and feel** — a felt table on a rosewood rail with a gold inlay, ivory cards with gold
@@ -82,6 +82,29 @@ latest commit** in the Render dashboard if auto-deploy is off.
   It is all CSS plus one bundled font, so it works offline and needs no change to the security
   policy. The display font is [Fraunces](https://github.com/undercasetype/Fraunces) under the SIL
   Open Font License 1.1 (`packages/web/src/assets/fonts/OFL-Fraunces.txt`).
+
+## The iOS app
+
+`packages/web/ios` is an Xcode project made with [Capacitor](https://capacitorjs.com). The game's
+pages are built into the app, so single player needs no connection. `npm run build:ios` builds them
+with `__IOS_APP__` set to true, which leaves out the service worker and self-updating, keeps saves in
+native preferences instead of localStorage, and swaps wording that only fits a website.
+
+```bash
+npm run build -w packages/engine
+npm run build:ios -w packages/web
+cd packages/web && npx cap sync ios   # needs Node 24, and again after every web change
+npx cap open ios                      # needs a Mac with Xcode 27
+```
+
+- **Older app versions.** Players update when they like, so the server must keep serving apps older
+  than itself. `MIN_CLIENT_PROTOCOL` in `packages/engine/src/types.ts` is the oldest it accepts;
+  anything below is shown an "update" screen. When you raise `PROTOCOL_VERSION`, leave the minimum
+  alone unless older apps would play by the wrong rules.
+- **Checks.** The `iOS` workflow builds the app on a Mac and plays it in a simulator (solo, resume
+  after a restart, and online against a local server), then keeps the screenshots.
+- **Not set up yet:** signing, TestFlight and the store listing. The bundle id
+  `com.twentyeightgame.app` can change freely until the first upload to App Store Connect.
 
 ## Project layout
 

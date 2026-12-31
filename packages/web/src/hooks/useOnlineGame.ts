@@ -19,8 +19,9 @@ export interface RoomState {
 
 // connecting: first contact, not yet seated. reconnecting: we had a seat and
 // the socket dropped; socket.io is retrying and the seat is reclaimed on the
-// next successful join. error: the room refused us.
-export type ConnectionStatus = 'connecting' | 'connected' | 'reconnecting' | 'error';
+// next successful join. error: the room refused us. outdated: this build is too
+// old for the server and has to be updated before it can play online.
+export type ConnectionStatus = 'connecting' | 'connected' | 'reconnecting' | 'error' | 'outdated';
 
 export function useOnlineGame(name: string, roomCode: string, create = false) {
   const socketRef = useRef(getSocket());
@@ -42,15 +43,31 @@ export function useOnlineGame(name: string, roomCode: string, create = false) {
     function onConnect() {
       // Only the host's first join may create the room; every rejoin (and
       // every guest) joins an existing one.
-      socket.emit('room:join', { roomCode, name, playerId, create: create && !hadSeat.current });
+      socket.emit('room:join', { roomCode, name, playerId, create: create && !hadSeat.current, protocol: PROTOCOL_VERSION });
     }
-    function onJoined({ seat: s, protocol, commit }: { roomCode: string; seat: Seat; protocol?: number; commit?: string }) {
+    function onJoined({
+      seat: s,
+      protocol,
+      minProtocol,
+      commit,
+    }: {
+      roomCode: string;
+      seat: Seat;
+      protocol?: number;
+      minProtocol?: number;
+      commit?: string;
+    }) {
+      // A newer server that still supports this build is fine: installed apps
+      // are often a version behind.
+      const compatible =
+        protocol === PROTOCOL_VERSION ||
+        (protocol !== undefined && minProtocol !== undefined && protocol > PROTOCOL_VERSION && minProtocol <= PROTOCOL_VERSION);
       hadSeat.current = true;
       setSeat(s);
       setStatus('connected');
       setError(null);
       setServerMismatch(
-        protocol === PROTOCOL_VERSION
+        compatible
           ? null
           : `The game server is running an older build (server ${protocol ?? 'pre-version'}${commit ? ` @ ${commit}` : ''}, app ${PROTOCOL_VERSION}). Online games will not follow the current rules until the server is redeployed from main.`
       );
@@ -66,7 +83,13 @@ export function useOnlineGame(name: string, roomCode: string, create = false) {
       setNotice({ text: message, at: Date.now() });
       setStatus((prev) => (prev === 'connected' ? prev : 'error'));
     }
-    function onDisconnect() {
+    function onOutdated() {
+      setStatus('outdated');
+      socket.disconnect();
+    }
+    function onDisconnect(reason: string) {
+      // We hung up ourselves (leaving, or told to update): nothing to retry.
+      if (reason === 'io client disconnect') return;
       // A seat we already held survives on the server; keep the table up and
       // show that we are reconnecting rather than throwing the player out.
       if (hadSeat.current) {
@@ -86,6 +109,7 @@ export function useOnlineGame(name: string, roomCode: string, create = false) {
     socket.on('room:state', onRoomState);
     socket.on('game:view', onView);
     socket.on('room:error', onError);
+    socket.on('room:outdated', onOutdated);
     socket.on('disconnect', onDisconnect);
     socket.on('connect_error', onConnectError);
 
@@ -101,6 +125,7 @@ export function useOnlineGame(name: string, roomCode: string, create = false) {
       socket.off('room:state', onRoomState);
       socket.off('game:view', onView);
       socket.off('room:error', onError);
+      socket.off('room:outdated', onOutdated);
       socket.off('disconnect', onDisconnect);
       socket.off('connect_error', onConnectError);
       socket.emit('room:leave', {});

@@ -37,12 +37,12 @@ const stamp = buildStamp()
 // service worker may only come from the site itself, and the page may only
 // talk to itself and the game server - so even if an attacker got markup
 // into the page they could not load outside code or send data anywhere else.
-function cspPlugin(): Plugin {
+function cspPlugin(mode: string): Plugin {
   return {
     name: 'inject-csp',
     apply: 'build',
     transformIndexHtml(html) {
-      const server = process.env.VITE_SERVER_URL ?? loadEnv('production', process.cwd(), 'VITE_').VITE_SERVER_URL ?? ''
+      const server = process.env.VITE_SERVER_URL ?? loadEnv(mode, process.cwd(), 'VITE_').VITE_SERVER_URL ?? ''
       let connect = "'self'"
       try {
         if (server) {
@@ -74,17 +74,32 @@ function cspPlugin(): Plugin {
   }
 }
 
+// The iOS app draws under the notch and the home bar; theme.css then keeps
+// content clear of them. The website keeps its normal viewport.
+function iosViewportPlugin(): Plugin {
+  return {
+    name: 'ios-viewport',
+    transformIndexHtml: (html) => html.replace('initial-scale=1.0"', 'initial-scale=1.0, viewport-fit=cover"'),
+  }
+}
+
 // https://vite.dev/config/
-export default defineConfig({
+// `--mode ios` builds the pages bundled into the iOS app (see packages/web/ios).
+export default defineConfig(({ mode }) => ({
+  build: { outDir: mode === 'ios' ? 'dist-ios' : 'dist' },
   define: {
+    __IOS_APP__: JSON.stringify(mode === 'ios'),
     __APP_VERSION__: JSON.stringify(stamp.version),
     __BUILD_SHA__: JSON.stringify(stamp.sha),
     __BUILD_DATE__: JSON.stringify(stamp.date),
   },
   plugins: [
     react(),
-    cspPlugin(),
+    cspPlugin(mode),
+    ...(mode === 'ios' ? [iosViewportPlugin()] : []),
     VitePWA({
+      // No service worker in the app: its pages are already on the phone.
+      disable: mode === 'ios',
       // The app decides when to apply an update (see UpdateToast): it reloads
       // itself on the home screen and offers a Reload button mid-game.
       registerType: 'prompt',
@@ -117,4 +132,4 @@ export default defineConfig({
   // Relative base so the build works when served from a GitHub Pages
   // project subpath (https://<user>.github.io/<repo>/) with no extra config.
   base: './',
-})
+}))

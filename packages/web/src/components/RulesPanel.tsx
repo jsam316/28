@@ -124,13 +124,15 @@ export function RulesPanel({ onClose }: RulesPanelProps) {
             </p>
           </section>
 
-          <section>
-            <h3>Keyboard</h3>
-            <p>
-              Tab moves between cards and buttons; Enter or Space plays. During a kai the keys <strong>1 to 8</strong> play
-              the matching card in your hand, and <strong>T</strong> calls for the trump when you may.
-            </p>
-          </section>
+          {!__IOS_APP__ && (
+            <section>
+              <h3>Keyboard</h3>
+              <p>
+                Tab moves between cards and buttons; Enter or Space plays. During a kai the keys <strong>1 to 8</strong> play
+                the matching card in your hand, and <strong>T</strong> calls for the trump when you may.
+              </p>
+            </section>
+          )}
         </div>
       </div>
     </div>

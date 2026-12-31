@@ -44,14 +44,32 @@ export function OnlineGame({ name, roomCode, create, onExit }: OnlineGameProps) 
     );
   }
 
+  if (status === 'outdated') {
+    return (
+      <div className="home">
+        <h2>Time to update 28</h2>
+        <p>
+          {__IOS_APP__
+            ? 'This version is too old for online play. Update 28 in the App Store, then come back to the table.'
+            : 'This version is too old for online play. Reload the page to get the latest one.'}{' '}
+          Single player still works.
+        </p>
+        <button type="button" className="btn-link" onClick={onExit}>
+          &larr; Back home
+        </button>
+      </div>
+    );
+  }
+
   if (status === 'connecting' || seat === null || !room) {
     return (
       <div className="home">
         <h2>Joining room {roomCode}...</h2>
         {wakingHint && (
           <p className="waiting-message">
-            The game server is waking up. Free hosting sleeps when idle, so the first connection can take up to a
-            minute — hang on.
+            {__IOS_APP__
+              ? 'Still connecting. The first connection can take up to a minute — hang on.'
+              : 'The game server is waking up. Free hosting sleeps when idle, so the first connection can take up to a minute — hang on.'}
           </p>
         )}
         <button type="button" className="btn-link" onClick={onExit}>
@@ -64,7 +82,7 @@ export function OnlineGame({ name, roomCode, create, onExit }: OnlineGameProps) 
   const reconnectBanner =
     status === 'reconnecting'
       ? wakingHint
-        ? 'Connection lost — reconnecting… (the server may be waking up; your seat is kept for you)'
+        ? 'Connection lost — reconnecting… (this can take a minute; your seat is kept for you)'
         : 'Connection lost — reconnecting…'
       : null;
 

@@ -979,3 +979,33 @@ html {
     height: 5.4rem;
   }
 }
+
+/* ---------- iPhone screen edges ----------
+   Keep content clear of the notch, rounded corners and home bar. The insets
+   are only non-zero where the page is drawn edge to edge (the iOS app). */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+.home,
+.game-screen {
+  border: 0 solid transparent;
+  border-width: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+
+.overlay {
+  padding: calc(1rem + var(--safe-top)) calc(1rem + var(--safe-right)) calc(1rem + var(--safe-bottom))
+    calc(1rem + var(--safe-left));
+}
+
+.update-toast {
+  bottom: calc(1rem + var(--safe-bottom));
+}
+
+.notice-toast {
+  top: calc(4.5rem + var(--safe-top));
+}
