@@ -105,8 +105,10 @@ npx cap open ios                      # needs a Mac with Xcode 27
   alone unless older apps would play by the wrong rules.
 - **Checks.** The `iOS` workflow builds the app on a Mac and plays it in a simulator (solo, resume
   after a restart, and online against a local server), then keeps the screenshots.
-- **Not set up yet:** signing, TestFlight and the store listing. The bundle id
-  `com.twentyeightgame.app` can change freely until the first upload to App Store Connect.
+- **TestFlight.** Run the `TestFlight` workflow from the Actions tab to build `main` and upload it
+  to App Store Connect. Its credentials live in a GitHub environment called `testflight` (listed at
+  the top of the workflow), which should only allow the `main` branch.
+- **Bundle id.** `com.twentyeightgame.app` becomes permanent with the first upload.
 
 ## Project layout
 
