@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { BotDifficulty } from '@twenty-eight/engine';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
+import { APP_NAME } from '../utils/appName';
 import { loadJSON, saveJSON } from '../utils/storage';
 import { type SavedLocalGame, clearSavedLocalGame, loadSavedLocalGame } from '../hooks/useLocalGame';
 import { LicensesPanel } from './LicensesPanel';
@@ -59,7 +60,7 @@ export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
           <PlayingCard card={{ rank: '10', suit: 'D' }} size="md" />
         </div>
       </div>
-      <h1>28</h1>
+      <h1>{APP_NAME}</h1>
       <p className="subtitle">The classic Kerala card game</p>
       <div className="kasavu" aria-hidden="true" />
 

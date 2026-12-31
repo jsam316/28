@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useOnlineGame } from '../hooks/useOnlineGame';
+import { APP_NAME } from '../utils/appName';
 import { GameScreen } from './GameScreen';
 
 interface OnlineGameProps {
@@ -47,10 +48,10 @@ export function OnlineGame({ name, roomCode, create, onExit }: OnlineGameProps) 
   if (status === 'outdated') {
     return (
       <div className="home">
-        <h2>Time to update 28</h2>
+        <h2>Time to update {APP_NAME}</h2>
         <p>
           {__IOS_APP__
-            ? 'This version is too old for online play. Update 28 in the App Store, then come back to the table.'
+            ? 'This version is too old for online play. Update Kunukku 28 in the App Store, then come back to the table.'
             : 'This version is too old for online play. Reload the page to get the latest one.'}{' '}
           Single player still works.
         </p>

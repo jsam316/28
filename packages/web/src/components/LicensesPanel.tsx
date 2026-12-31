@@ -11,6 +11,7 @@ import pwa from '../../../../node_modules/vite-plugin-pwa/LICENSE?raw';
 // Vite's own LICENSE file also covers its build tools, which do not ship.
 import vite from '../assets/licenses/vite.txt?raw';
 import fraunces from '../assets/fonts/OFL-Fraunces.txt?raw';
+import { APP_NAME } from '../utils/appName';
 
 interface LicensesPanelProps {
   onClose: () => void;
@@ -67,7 +68,7 @@ export function LicensesPanel({ onClose }: LicensesPanelProps) {
           </button>
         </div>
         <div className="rules-body">
-          <p>28 is built with the following open source work. Tap a name to read its license.</p>
+          <p>{APP_NAME} is built with the following open source work. Tap a name to read its license.</p>
           {NOTICES.map((n) => (
             <details key={n.name} className="license">
               <summary>

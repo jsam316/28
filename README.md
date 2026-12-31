@@ -85,6 +85,8 @@ latest commit** in the Render dashboard if auto-deploy is off.
 
 ## The iOS app
 
+The app is called **Kunukku 28** (`packages/web/src/utils/appName.ts`); the website stays 28.
+
 `packages/web/ios` is an Xcode project made with [Capacitor](https://capacitorjs.com). The game's
 pages are built into the app, so single player needs no connection. `npm run build:ios` builds them
 with `__IOS_APP__` set to true, which leaves out the service worker and self-updating, keeps saves in

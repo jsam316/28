@@ -75,11 +75,14 @@ function cspPlugin(mode: string): Plugin {
 }
 
 // The iOS app draws under the notch and the home bar; theme.css then keeps
-// content clear of them. The website keeps its normal viewport.
+// content clear of them. It also carries its own name. The website keeps its normal viewport.
 function iosViewportPlugin(): Plugin {
   return {
     name: 'ios-viewport',
-    transformIndexHtml: (html) => html.replace('initial-scale=1.0"', 'initial-scale=1.0, viewport-fit=cover"'),
+    transformIndexHtml: (html) =>
+      html
+        .replace('initial-scale=1.0"', 'initial-scale=1.0, viewport-fit=cover"')
+        .replace('<title>28 - The Kerala Card Game</title>', '<title>Kunukku 28</title>'),
   }
 }
 
