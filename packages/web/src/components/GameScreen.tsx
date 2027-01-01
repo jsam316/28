@@ -12,6 +12,8 @@ import { RulesPanel } from './RulesPanel';
 import { LogPanel } from './LogPanel';
 import { SoundToggle } from './SoundToggle';
 import { useGameSounds } from '../hooks/useGameSounds';
+import { useRecordRounds } from '../hooks/useRecordRounds';
+import type { GameMode } from '../utils/tally';
 import { useCardHotkeys } from '../hooks/useCardHotkeys';
 
 export interface GameScreenActions {
@@ -25,6 +27,8 @@ export interface GameScreenActions {
 
 interface GameScreenProps {
   view: PlayerView;
+  // Which of the player's statistics the rounds count towards.
+  mode: GameMode;
   actions: GameScreenActions;
   waitingForHostMessage?: string;
   onExit?: () => void;
@@ -71,7 +75,7 @@ function useRevealedAside(view: PlayerView): Card | null {
   return card;
 }
 
-export function GameScreen({ view, actions, waitingForHostMessage, onExit, exitLabel = 'Home', banner, notice }: GameScreenProps) {
+export function GameScreen({ view, mode, actions, waitingForHostMessage, onExit, exitLabel = 'Home', banner, notice }: GameScreenProps) {
   const { you, players } = view;
   const currentTurnSeat = getCurrentActorSeat(view);
   const lastResult = view.history[view.history.length - 1];
@@ -114,6 +118,7 @@ export function GameScreen({ view, actions, waitingForHostMessage, onExit, exitL
     ? view.hand.filter((c) => `${c.rank}${c.suit}` !== concealedTrumpId)
     : view.hand;
 
+  useRecordRounds(view, mode);
   useGameSounds(view, ROUND_END_REVEAL_DELAY_MS);
   useCardHotkeys({
     enabled: view.phase === 'playing' && currentTurnSeat === you && !showRules && !showLog,

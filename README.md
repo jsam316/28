@@ -34,6 +34,8 @@ A web app for **28 (Twenty-Eight)**, the card game played across Kerala.
   for 20 seconds (and can reclaim it any time after, as long as the room lives) before a bot fills
   in; the lobby pre-warms the free-tier server and says so if it is still waking up.
 
+- **Statistics** — rounds, bids and streaks are counted on the player's own device
+  (`src/utils/tally.ts`) as each round is settled, and shown from the home screen.
 - **Invites** — the Invite button in a room shares a link (`?room=CODE`) that opens the website and
   asks for a name; on an iPhone the same page can hand over to the iOS app (`src/native/invite.ts`).
 
@@ -93,7 +95,7 @@ The app is called **Kunukku 28** (`packages/web/src/utils/appName.ts`); the webs
 `packages/web/ios` is an Xcode project made with [Capacitor](https://capacitorjs.com). The game's
 pages are built into the app, so single player needs no connection. `npm run build:ios` builds them
 with `__IOS_APP__` set to true, which leaves out the service worker and self-updating, keeps saves in
-native preferences instead of localStorage, adds vibration, and swaps wording that only fits a website.
+native preferences instead of localStorage, adds vibration and Game Center, and swaps wording that only fits a website.
 
 ```bash
 npm run build -w packages/engine
@@ -107,10 +109,14 @@ npx cap open ios                      # needs a Mac with Xcode 27
   anything below is shown an "update" screen. When you raise `PROTOCOL_VERSION`, leave the minimum
   alone unless older apps would play by the wrong rules.
 - **Checks.** The `iOS` workflow builds the app on a Mac and plays it in a simulator (solo, resume
-  after a restart, online against a local server, and an invite link), then keeps the screenshots.
+  after a restart, online against a local server, an invite link, and the statistics screen), then keeps the screenshots.
 - **TestFlight.** Run the `TestFlight` workflow from the Actions tab to build `main` and upload it
   to App Store Connect. Its credentials live in a GitHub environment called `testflight` (listed at
   the top of the workflow), which should only allow the `main` branch.
+- **Game Center.** `packages/web/src/native/gameCenterItems.ts` lists the leaderboards and
+  achievements. The `Game Center` workflow reads it and adds whatever App Store Connect is missing;
+  run it first without `apply` to see what it would do. Add a 1024 x 1024 picture to
+  `packages/web/ios/game-center/images` with each new achievement, and never change an existing id.
 - **Bundle id.** `com.twentyeightgame.app` becomes permanent with the first upload.
 
 ### The Apple Watch app

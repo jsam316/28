@@ -1,0 +1,44 @@
+name: Game Center
+
+# Started by hand: adds the app's leaderboards and achievements to App Store
+# Connect (packages/web/ios/game-center/setup.mjs). By default it only lists
+# what is missing. It never changes or removes what is there, and never submits
+# anything for review.
+#
+# Uses the same "testflight" environment as the TestFlight workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Add what is missing (otherwise only list it)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-center
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: testflight
+    steps:
+      # Pinned to the same commits as ci.yml. Nothing is installed from npm
+      # here, so no outside code runs next to the credentials.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: node packages/web/ios/game-center/setup.mjs ${{ inputs.apply && '--apply' || '' }}
+        env:
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

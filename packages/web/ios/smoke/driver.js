@@ -64,6 +64,14 @@ const steps = {
     await until(() => has("You're invited") && has('TEST28'), 30000);
     return 'invite link opened the app';
   },
+  6: async () => {
+    (await until(() => button('Statistics'))).click();
+    await until(() => has('Your statistics') && button('Game Center'));
+    // Nobody is signed in to Game Center here, so this only shows that the
+    // app's own plugin is there and answers.
+    const { sent } = await window.Capacitor.Plugins.GameCenter.report({ scores: [], achievements: [] });
+    return `statistics shown, Game Center ${sent ? 'signed in' : 'signed out'}`;
+  },
 };
 
 try {
