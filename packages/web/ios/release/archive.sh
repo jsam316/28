@@ -25,3 +25,11 @@ if grep -q localhost:4000 "$PAGES/index.html"; then
 fi
 /usr/libexec/PlistBuddy -c Print "$ARCHIVE/Products/Applications/App.app/Info.plist" \
   | grep -E 'CFBundle(DisplayName|Identifier|ShortVersionString|Version) '
+
+# The watch app must be inside, with the same version, or Apple refuses both.
+WATCH="$ARCHIVE/Products/Applications/App.app/Watch/WatchApp.app/Info.plist"
+for key in CFBundleShortVersionString CFBundleVersion; do
+  test "$(/usr/libexec/PlistBuddy -c "Print $key" "$WATCH")" = \
+    "$(/usr/libexec/PlistBuddy -c "Print $key" "$ARCHIVE/Products/Applications/App.app/Info.plist")"
+done
+/usr/libexec/PlistBuddy -c Print "$WATCH" | grep -E 'CFBundle(DisplayName|Identifier) |WK|MinimumOS'
