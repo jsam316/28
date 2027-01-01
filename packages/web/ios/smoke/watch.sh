@@ -25,6 +25,10 @@ test_on() {
 failed=0
 for size in 40mm 46mm; do
   device=$(grep "($size)" <<< "$WATCHES" | head -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')
+  # Only one simulator at a time, fully started: a second one booting beside it
+  # leaves the Mac too slow for the test to find the first button.
+  xcrun simctl shutdown all
+  xcrun simctl bootstatus "$device" -b
   passed=yes
   test_on "$device" "$OUT/$size" || passed=no
   echo "$size passed: $passed"
