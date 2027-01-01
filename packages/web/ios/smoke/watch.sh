@@ -22,13 +22,19 @@ DEVICE=$(grep "($SIZE)" <<< "$WATCHES" | head -1 | grep -oE '[0-9A-F]{8}-[0-9A-F
 # it: a watch still starting up refuses to open apps. The wait has a limit
 # in case it never reports ready.
 xcrun simctl boot "$DEVICE"
+limit() { perl -e 'alarm shift; exec @ARGV' "$@"; }
 build() {
-  xcodebuild -project "$APP_DIR/App.xcodeproj" -scheme WatchApp -configuration Debug \
+  limit 480 xcodebuild -project "$APP_DIR/App.xcodeproj" -scheme WatchApp -configuration Debug \
     -destination "platform=watchOS Simulator,id=$DEVICE" -derivedDataPath build/watch \
     CODE_SIGNING_ALLOWED=NO -quiet "$@"
 }
 build build-for-testing
-perl -e 'alarm 180; exec @ARGV' xcrun simctl bootstatus "$DEVICE" || echo 'Gave up waiting for the watch to start.'
+limit 180 xcrun simctl bootstatus "$DEVICE" || echo 'Gave up waiting for the watch to start.'
+
+# What the Mac is busy with, in case the test stalls.
+(while sleep 20; do date; top -l 1 -o mem -n 8 -stats pid,command,cpu,mem | tail -n +4; done) > "$OUT/load.txt" &
+LOAD=$!
+trap 'kill $LOAD' EXIT
 
 passed=yes
 build -resultBundlePath "$OUT/result.xcresult" test-without-building || passed=no
@@ -36,6 +42,7 @@ echo "$SIZE passed: $passed"
 
 xcrun xcresulttool export attachments --path "$OUT/result.xcresult" --output-path "$OUT/$SIZE" || true
 if [ $passed = no ]; then
+  tail -60 "$OUT/load.txt"
   xcrun xcresulttool get test-results tests --path "$OUT/result.xcresult" || true
   for report in ~/Library/Logs/DiagnosticReports/WatchApp*; do
     [ -e "$report" ] && head -c 12000 "$report"
