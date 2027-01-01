@@ -31,6 +31,11 @@ trap 'kill $SERVER' EXIT
 xcrun simctl bootstatus "$DEVICE" -b
 xcrun simctl install "$DEVICE" build/ios/Build/Products/Debug-iphonesimulator/App.app
 
+# iOS asks "Open in Kunukku 28?" when something outside the app opens its link,
+# and nothing here can tap the answer, so record it as already given.
+xcrun simctl spawn "$DEVICE" defaults write com.apple.launchservices.schemeapproval \
+  'com.apple.CoreSimulator.CoreSimulatorBridge-->kunukku28' -string $APP_ID
+
 prefs() {
   plutil -p "$(xcrun simctl get_app_container "$DEVICE" $APP_ID data)/Library/Preferences/$APP_ID.plist" 2>/dev/null || true
 }
@@ -51,6 +56,10 @@ for step in 1 2 3 4 5; do
   sleep 1
   xcrun simctl io "$DEVICE" screenshot "$OUT/step-$step.png"
   echo "step $step: ${result:-no result}"
-  [[ "$result" == *'"ok: '* ]] || failed=1
+  if [[ "$result" != *'"ok: '* ]]; then
+    failed=1
+    echo "on screen at step $step:"
+    swift packages/web/ios/smoke/screen-text.swift "$OUT/step-$step.png" || true
+  fi
 done
 exit $failed
