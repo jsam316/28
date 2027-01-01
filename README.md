@@ -110,6 +110,17 @@ npx cap open ios                      # needs a Mac with Xcode 27
   the top of the workflow), which should only allow the `main` branch.
 - **Bundle id.** `com.twentyeightgame.app` becomes permanent with the first upload.
 
+### The Apple Watch app
+
+`packages/web/ios/App/WatchApp` is a SwiftUI app that installs with the iPhone app and plays solo
+games on its own, without the phone or a connection. It has no online rooms.
+
+watchOS cannot run the TypeScript engine, so `packages/web/ios/App/WatchEngine` holds the rules and
+bots again in Swift. **Change a rule or a bot in `packages/engine` and you must change it there too.**
+`WatchEngine/parity/check.sh` plays the same seeded games through both and fails at the first
+difference; the `iOS` workflow runs it, then plays a round in a watch simulator
+(`packages/web/ios/smoke/watch.sh`). The watch app's version number must equal the iPhone app's.
+
 ## Project layout
 
 This is an npm workspaces monorepo:
