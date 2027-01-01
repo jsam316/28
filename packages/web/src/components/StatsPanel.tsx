@@ -109,7 +109,9 @@ export function StatsPanel({ onClose }: StatsPanelProps) {
           <p className="stat-note">
             {stats.all.rounds === 0
               ? 'Finish a round and it will be counted here.'
-              : `Kept ${__IOS_APP__ ? 'on this device' : 'in this browser'} only. Void rounds are not counted.`}
+              : __IOS_APP__
+                ? 'Kept on this device. If you use Game Center, your leaderboard scores and achievements are sent there too.'
+                : 'Kept in this browser only. Void rounds are not counted.'}
           </p>
         </div>
       </div>
