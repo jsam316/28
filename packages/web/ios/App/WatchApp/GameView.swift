@@ -80,7 +80,7 @@ struct GameView: View {
             Button { dismiss() } label: {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 13, weight: .bold))
-                    .frame(width: 26, height: 26)
+                    .frame(width: 24, height: 24)
                     .background(.white.opacity(0.15), in: Circle())
             }
             .buttonStyle(.plain)
@@ -265,7 +265,7 @@ private struct TableView: View {
                     .strokeBorder(Color.gold.opacity(0.5), lineWidth: 1)
                 ForEach(1..<4) { seat in
                     SeatBadge(state: state, seat: seat, active: model.resting == nil && state.currentActor == seat)
-                        .position(badgePosition(seat, size))
+                        .position(badgePosition(seat, size, cardWidth))
                 }
                 ForEach(played, id: \.seat) { play in
                     CardView(card: play.card, width: cardWidth, outlined: model.resting?.winner == play.seat)
@@ -295,33 +295,43 @@ private struct TableView: View {
                     .accessibilityLabel("Play \(selected.spokenName)")
                     .accessibilityIdentifier("play")
             }
-        } else if !played.contains(where: { $0.seat == GameModel.you }) || model.resting != nil {
-            Text(model.status)
-                .font(.system(size: 12, design: .serif))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 2)
-                .background(.black.opacity(0.55), in: Capsule())
+        } else if let resting = model.resting {
+            // Beside your card, so that all four stay visible.
+            pill("\(state.names[resting.winner]) +\(resting.points)")
+                .accessibilityLabel(model.status)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        } else if !played.contains(where: { $0.seat == GameModel.you }) {
+            pill(model.status)
         }
     }
 
-    private func badgePosition(_ seat: Seat, _ size: CGSize) -> CGPoint {
+    private func pill(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: 12, design: .serif))
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 2)
+            .background(.black.opacity(0.55), in: Capsule())
+    }
+
+    // From left to right: Deepa, her card, Rajan, his card, Anitha's card, Anitha.
+    private func badgePosition(_ seat: Seat, _ size: CGSize, _ width: CGFloat) -> CGPoint {
         switch seat {
-        case 1: CGPoint(x: size.width - 17, y: size.height * 0.36)
-        case 2: CGPoint(x: size.width / 2 - size.height * 0.31, y: 16)
-        default: CGPoint(x: 17, y: size.height * 0.36)
+        case 1: CGPoint(x: size.width - 14, y: size.height * 0.36)
+        case 2: CGPoint(x: size.width / 2 - width * 0.5, y: width * 0.7 + 3)
+        default: CGPoint(x: 14, y: size.height * 0.36)
         }
     }
 
     private func cardPosition(_ seat: Seat, _ size: CGSize, _ width: CGFloat) -> CGPoint {
-        let centre = CGPoint(x: size.width / 2, y: size.height * 0.4)
-        let side = width * 1.15
+        let middle = size.width / 2
+        let sideY = size.height * 0.4
         return switch seat {
-        case 0: CGPoint(x: centre.x, y: size.height - width * 0.7 - 4)
-        case 1: CGPoint(x: centre.x + side, y: centre.y + 4)
-        case 2: CGPoint(x: centre.x, y: width * 0.7 + 4)
-        default: CGPoint(x: centre.x - side, y: centre.y + 4)
+        case 0: CGPoint(x: middle, y: size.height - width * 0.7 - 4)
+        case 1: CGPoint(x: middle + width * 1.6, y: sideY)
+        case 2: CGPoint(x: middle + width * 0.5, y: width * 0.7 + 4)
+        default: CGPoint(x: middle - width * 1.55, y: sideY)
         }
     }
 }
