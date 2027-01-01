@@ -83,7 +83,23 @@ jobs:
           plutil -insert teamID -string "$APPLE_TEAM_ID" "$OPTIONS"
           plutil -insert manageAppVersionAndBuildNumber -bool false "$OPTIONS"
 
-          xcodebuild -exportArchive -archivePath App.xcarchive \
-            -exportOptionsPlist "$OPTIONS" -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          export_archive() {
+            xcodebuild -exportArchive -archivePath App.xcarchive \
+              -exportOptionsPlist "$OPTIONS" -exportPath "$RUNNER_TEMP/$1" \
+              -allowProvisioningUpdates -authenticationKeyPath "$KEY" \
+              -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          }
+
+          # Sign a copy here first: an app signed without Game Center uploads
+          # without complaint and then cannot use it.
+          plutil -replace destination -string export "$OPTIONS"
+          export_archive check
+          unzip -q "$RUNNER_TEMP"/check/*.ipa -d "$RUNNER_TEMP/signed"
+          if ! codesign --display --entitlements - --xml "$RUNNER_TEMP"/signed/Payload/App.app \
+            | grep -q com.apple.developer.game-center; then
+            echo '::error::The signed app is not allowed to use Game Center, so it was not uploaded.'
+            exit 1
+          fi
+
+          plutil -replace destination -string upload "$OPTIONS"
+          export_archive export

@@ -13,7 +13,7 @@
     "build": "npm run build -w packages/engine && npm run build -w packages/server && npm run build -w packages/web",
     "test:engine": "npm run test -w packages/engine && npm run selftest -w packages/engine",
     "typecheck": "npm run typecheck -w packages/engine && npm run typecheck -w packages/server && tsc -b packages/web",
-    "ci": "npm run build -w packages/engine && npm run typecheck && npm run lint -w packages/web && npm run test:engine && npm run test:server",
+    "ci": "npm run build -w packages/engine && npm run typecheck && npm run lint -w packages/web && npm test -w packages/web && npm run test:engine && npm run test:server",
     "test:server": "npm test -w packages/server"
   },
   "engines": {

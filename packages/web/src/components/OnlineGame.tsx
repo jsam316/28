@@ -176,6 +176,7 @@ export function OnlineGame({ name, roomCode, create, onExit }: OnlineGameProps) 
   return (
     <GameScreen
       view={view}
+      mode="online"
       actions={{ bid, redeal, pickTrump, callTrump, play, nextRound }}
       waitingForHostMessage="Waiting for a player to start the next round..."
       onExit={onExit}

@@ -6,6 +6,7 @@ import { loadJSON, saveJSON } from '../utils/storage';
 import { type SavedLocalGame, clearSavedLocalGame, loadSavedLocalGame } from '../hooks/useLocalGame';
 import { LicensesPanel } from './LicensesPanel';
 import { RulesPanel } from './RulesPanel';
+import { StatsPanel } from './StatsPanel';
 import { SoundToggle } from './SoundToggle';
 import { PlayingCard } from './Card';
 
@@ -33,6 +34,8 @@ export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
   const [saved, setSaved] = useState<SavedLocalGame | null>(() => loadSavedLocalGame());
   const [showRules, setShowRules] = useState(false);
   const closeRules = useCallback(() => setShowRules(false), []);
+  const [showStats, setShowStats] = useState(false);
+  const closeStats = useCallback(() => setShowStats(false), []);
   const [showLicenses, setShowLicenses] = useState(false);
   const closeLicenses = useCallback(() => setShowLicenses(false), []);
   const online = useOnlineStatus();
@@ -47,9 +50,14 @@ export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
   return (
     <div className="home">
       <div className="home-toolbar">
-        <button type="button" className="btn-link" onClick={() => setShowRules(true)}>
-          How to play
-        </button>
+        <div className="home-links">
+          <button type="button" className="btn-link" onClick={() => setShowRules(true)}>
+            How to play
+          </button>
+          <button type="button" className="btn-link" onClick={() => setShowStats(true)}>
+            Statistics
+          </button>
+        </div>
         <SoundToggle />
       </div>
       <div className="hero" aria-hidden="true">
@@ -151,6 +159,7 @@ export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
       </p>
 
       {showRules && <RulesPanel onClose={closeRules} />}
+      {showStats && <StatsPanel onClose={closeStats} />}
       {showLicenses && <LicensesPanel onClose={closeLicenses} />}
     </div>
   );

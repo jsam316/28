@@ -8,6 +8,8 @@ import { useLocalGame } from './hooks/useLocalGame';
 import { UpdateToast } from './components/UpdateToast';
 import { InviteDialog } from './components/InviteDialog';
 import { onInvite } from './native/invite';
+import { onGameCenterSignIn, syncGameCenter } from './native/gameCenter';
+import { loadStats } from './utils/stats';
 import { loadJSON, saveJSON } from './utils/storage';
 
 type Screen =
@@ -38,6 +40,7 @@ function LocalGame({
   return (
     <GameScreen
       view={view}
+      mode="solo"
       actions={{ bid, redeal, pickTrump, callTrump, play, nextRound }}
       notice={notice ? `${notice.text}\u200b${notice.at}` : null}
       onExit={onExit}
@@ -50,6 +53,7 @@ export default function App() {
   const [invite, setInvite] = useState<string | null>(null);
   const closeInvite = useCallback(() => setInvite(null), []);
   useEffect(() => onInvite(setInvite), []);
+  useEffect(() => onGameCenterSignIn(() => syncGameCenter(loadStats().all)), []);
 
   const currentRoom = screen.kind === 'online-game' ? screen.roomCode : null;
   const joinInvite = (name: string) => {
