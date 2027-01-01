@@ -33,8 +33,9 @@ final class PlayTests: XCTestCase {
         while !button("next-round").exists {
             XCTAssertLessThan(Date(), end, "The round did not finish")
             // Bid once, then pass; call for the trump whenever possible.
-            let choices = (seen.contains("bid") ? [] : ["bid"]) + ["pass", "set-aside", "call-trump", "play"]
-            guard let id = choices.first(where: { button($0).exists && button($0).isEnabled }) else { continue }
+            let choices = ["pass", "set-aside", "call-trump", "play"]
+            guard var id = choices.first(where: { button($0).exists }) else { continue }
+            if id == "pass" && !seen.contains("bid") { id = "bid" }
             if seen.insert(id).inserted { shoot(id) }
             if id == "play" && seen.insert("card").inserted {
                 playByTappingACard()

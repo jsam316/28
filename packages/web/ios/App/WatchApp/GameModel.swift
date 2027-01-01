@@ -6,7 +6,7 @@ import WatchKit
 /// move, so leaving the app or a restart loses nothing.
 @MainActor @Observable
 final class GameModel {
-    static let you: Seat = 0
+    nonisolated static let you: Seat = 0
     private static let saveKey = "28.watchGame"
 
     private struct Save: Codable {

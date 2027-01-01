@@ -23,5 +23,11 @@ xcodebuild -project "$APP_DIR/App.xcodeproj" -scheme WatchApp -configuration Deb
   -resultBundlePath "$OUT/result.xcresult" CODE_SIGNING_ALLOWED=NO -quiet test || result=$?
 
 xcrun xcresulttool export attachments --path "$OUT/result.xcresult" --output-path "$OUT/shots" || true
+if [ $result -ne 0 ]; then
+  xcrun xcresulttool get test-results tests --path "$OUT/result.xcresult" || true
+  for report in ~/Library/Logs/DiagnosticReports/WatchApp*; do
+    [ -e "$report" ] && head -c 12000 "$report"
+  done
+fi
 rm -rf "$OUT/result.xcresult"
 exit $result
