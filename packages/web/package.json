@@ -11,9 +11,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.3",
     "@capacitor/core": "^9.2.1",
+    "@capacitor/haptics": "^9.0.0",
     "@capacitor/ios": "^9.2.1",
     "@capacitor/preferences": "^9.0.3",
+    "@capacitor/share": "^9.0.3",
     "@twenty-eight/engine": "*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

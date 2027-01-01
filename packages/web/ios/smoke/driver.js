@@ -53,10 +53,16 @@ const steps = {
   4: async () => {
     (await until(() => button('Play Online'))).click();
     (await until(() => button('Create room'))).click();
+    await until(() => button('Invite friends'));
     (await until(() => button('Start game'))).click();
     await until(() => document.querySelector('.game-screen'));
     if (has('older build')) throw new Error('server version warning shown');
     return 'online game started';
+  },
+  // ci.sh opens an invite link while this waits.
+  5: async () => {
+    await until(() => has("You're invited") && has('TEST28'), 30000);
+    return 'invite link opened the app';
   },
 };
 

@@ -1009,3 +1009,27 @@ html {
 .notice-toast {
   top: calc(4.5rem + var(--safe-top));
 }
+
+/* ---------- Room invitation ---------- */
+
+.invite-overlay {
+  z-index: 40;
+}
+
+.invite-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.invite-card p {
+  margin: 0;
+}
+
+.invite-card .field {
+  text-align: left;
+}
+
+.invite-card .btn-link {
+  align-self: center;
+}
