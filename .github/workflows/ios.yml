@@ -65,6 +65,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Compare the Swift rules and bots with the original
         run: packages/web/ios/App/WatchEngine/parity/check.sh
+      - run: npm run build -w packages/engine
       - name: Play the watch app in a simulator
         if: always()
         run: packages/web/ios/smoke/watch.sh watch-smoke
