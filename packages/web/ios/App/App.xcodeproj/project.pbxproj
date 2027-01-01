@@ -7,21 +7,71 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0FFDFD1BABB5FB29F0ADEC4E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D9642F06F437A3BAB7072D9D /* PrivacyInfo.xcprivacy */; };
+		114EF262C2C413ED4CFB916A /* WatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1A8FA6F698911B76BF8C8C3 /* WatchApp.swift */; };
+		27263983D469045CA2024167 /* GameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B669893FBC134DCA1081C82 /* GameModel.swift */; };
 		28A000012F00000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 28A000022F00000000000001 /* PrivacyInfo.xcprivacy */; };
+		2C35F966C0CC64E4E4CBCC9D /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17A851AFCA71A73F61E763CB /* HomeView.swift */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
+		45762138C828D9AE1028F08E /* PlayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E67DC4DA862EF8A0F4055CF /* PlayTests.swift */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		543C6D9F72288AD4DA242D60 /* RoundEndView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18F38449697546921D8E18A3 /* RoundEndView.swift */; };
+		55B3F70E85BA59C465B96ADB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 65A89A0CAE88FC810DD561DE /* Assets.xcassets */; };
+		696A5E315365417A90D78C52 /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D0ABAEFEB96AC7633B230B1 /* RulesView.swift */; };
+		6EA6FBEA84D2A306BD97EB4D /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5754D4A73D78185398A68913 /* CardView.swift */; };
+		815AFBF72BE0CAC9BF5C752C /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55B4E5C57ECDBEAAB74DA648 /* Theme.swift */; };
+		945C25E359DE819BFC555A2F /* WatchApp.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 557553190D8D2F3156FC06EB /* WatchApp.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9575E845302683A8004C1ED7 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E844302683A6004C1ED7 /* App.swift */; };
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
+		D0A2DAD1A9BC4F3CD558D049 /* TwentyEightEngine in Frameworks */ = {isa = PBXBuildFile; productRef = E08AD3C8EB0CC7E43E588FA7 /* TwentyEightEngine */; };
+		FF1AAFCCBD2A57F1247D9A0A /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A468555BBFFF9490204EC873 /* GameView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		53B77CC75240E381B6C4BAD2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B74DDF2E95AC12EEDB8768AD;
+			remoteInfo = WatchApp;
+		};
+		D0665CB02662B3D87AC2B0B7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B74DDF2E95AC12EEDB8768AD;
+			remoteInfo = WatchApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		74227CA0A5271D673BA24602 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				945C25E359DE819BFC555A2F /* WatchApp.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		0D0ABAEFEB96AC7633B230B1 /* RulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesView.swift; sourceTree = "<group>"; };
+		0E67DC4DA862EF8A0F4055CF /* PlayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayTests.swift; sourceTree = "<group>"; };
+		17A851AFCA71A73F61E763CB /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		18F38449697546921D8E18A3 /* RoundEndView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundEndView.swift; sourceTree = "<group>"; };
+		1B669893FBC134DCA1081C82 /* GameModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModel.swift; sourceTree = "<group>"; };
 		28A000022F00000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2FAA3D7CC6A76B04482A65AE /* WatchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WatchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -30,9 +80,16 @@
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
+		557553190D8D2F3156FC06EB /* WatchApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		55B4E5C57ECDBEAAB74DA648 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		5754D4A73D78185398A68913 /* CardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
+		65A89A0CAE88FC810DD561DE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9575E844302683A6004C1ED7 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		A468555BBFFF9490204EC873 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		D9642F06F437A3BAB7072D9D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F1A8FA6F698911B76BF8C8C3 /* WatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -44,14 +101,49 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A8FA80C3437CEB73A187E3D4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0A2DAD1A9BC4F3CD558D049 /* TwentyEightEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA9EADFB00EA4C032E8EB0D3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4EEF121AAAAFF00A9D6921FD /* WatchApp */ = {
+			isa = PBXGroup;
+			children = (
+				65A89A0CAE88FC810DD561DE /* Assets.xcassets */,
+				5754D4A73D78185398A68913 /* CardView.swift */,
+				1B669893FBC134DCA1081C82 /* GameModel.swift */,
+				A468555BBFFF9490204EC873 /* GameView.swift */,
+				17A851AFCA71A73F61E763CB /* HomeView.swift */,
+				D9642F06F437A3BAB7072D9D /* PrivacyInfo.xcprivacy */,
+				18F38449697546921D8E18A3 /* RoundEndView.swift */,
+				0D0ABAEFEB96AC7633B230B1 /* RulesView.swift */,
+				55B4E5C57ECDBEAAB74DA648 /* Theme.swift */,
+				F1A8FA6F698911B76BF8C8C3 /* WatchApp.swift */,
+			);
+			name = WatchApp;
+			path = WatchApp;
+			sourceTree = "<group>";
+		};
 		504EC2FB1FED79650016851F = {
 			isa = PBXGroup;
 			children = (
 				504EC3061FED79650016851F /* App */,
 				504EC3051FED79650016851F /* Products */,
+				4EEF121AAAAFF00A9D6921FD /* WatchApp */,
+				C8E1AEAF9AA93FB80FB913C7 /* WatchUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -59,6 +151,8 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				557553190D8D2F3156FC06EB /* WatchApp.app */,
+				2FAA3D7CC6A76B04482A65AE /* WatchUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -81,6 +175,15 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		C8E1AEAF9AA93FB80FB913C7 /* WatchUITests */ = {
+			isa = PBXGroup;
+			children = (
+				0E67DC4DA862EF8A0F4055CF /* PlayTests.swift */,
+			);
+			name = WatchUITests;
+			path = WatchUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -91,10 +194,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				74227CA0A5271D673BA24602 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				E66BFFF75D3C54F3037929EC /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -102,6 +207,44 @@
 			);
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9728F628E1D104153702D3DC /* WatchUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A953C665B113352B447F4A4 /* Build configuration list for PBXNativeTarget "WatchUITests" */;
+			buildPhases = (
+				F610F9DC707ECEB0B3A9921B /* Sources */,
+				AA9EADFB00EA4C032E8EB0D3 /* Frameworks */,
+				854338D06E4A58E94A5D1094 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F1EE1CEE1B4284D7CE5D3AF3 /* PBXTargetDependency */,
+			);
+			name = WatchUITests;
+			productName = WatchUITests;
+			productReference = 2FAA3D7CC6A76B04482A65AE /* WatchUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		B74DDF2E95AC12EEDB8768AD /* WatchApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23C8411CD6D2D141C473F1F3 /* Build configuration list for PBXNativeTarget "WatchApp" */;
+			buildPhases = (
+				848C9BC255E6BF4EBBA3BCB6 /* Sources */,
+				A8FA80C3437CEB73A187E3D4 /* Frameworks */,
+				E769603092EA007670E527D9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WatchApp;
+			packageProductDependencies = (
+				E08AD3C8EB0CC7E43E588FA7 /* TwentyEightEngine */,
+			);
+			productName = WatchApp;
+			productReference = 557553190D8D2F3156FC06EB /* WatchApp.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -118,6 +261,15 @@
 						LastSwiftMigration = 1100;
 						ProvisioningStyle = Automatic;
 					};
+					9728F628E1D104153702D3DC = {
+						CreatedOnToolsVersion = 27.0;
+						ProvisioningStyle = Automatic;
+						TestTargetID = B74DDF2E95AC12EEDB8768AD;
+					};
+					B74DDF2E95AC12EEDB8768AD = {
+						CreatedOnToolsVersion = 27.0;
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = 504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */;
@@ -131,12 +283,15 @@
 			mainGroup = 504EC2FB1FED79650016851F;
 			packageReferences = (
 				D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */,
+				7C915558D54B21F37576FE44 /* XCLocalSwiftPackageReference "WatchEngine" */,
 			);
 			productRefGroup = 504EC3051FED79650016851F /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				B74DDF2E95AC12EEDB8768AD /* WatchApp */,
+				9728F628E1D104153702D3DC /* WatchUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -155,6 +310,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		854338D06E4A58E94A5D1094 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E769603092EA007670E527D9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55B3F70E85BA59C465B96ADB /* Assets.xcassets in Resources */,
+				0FFDFD1BABB5FB29F0ADEC4E /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -169,7 +340,46 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		848C9BC255E6BF4EBBA3BCB6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6EA6FBEA84D2A306BD97EB4D /* CardView.swift in Sources */,
+				27263983D469045CA2024167 /* GameModel.swift in Sources */,
+				FF1AAFCCBD2A57F1247D9A0A /* GameView.swift in Sources */,
+				2C35F966C0CC64E4E4CBCC9D /* HomeView.swift in Sources */,
+				543C6D9F72288AD4DA242D60 /* RoundEndView.swift in Sources */,
+				696A5E315365417A90D78C52 /* RulesView.swift in Sources */,
+				815AFBF72BE0CAC9BF5C752C /* Theme.swift in Sources */,
+				114EF262C2C413ED4CFB916A /* WatchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F610F9DC707ECEB0B3A9921B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				45762138C828D9AE1028F08E /* PlayTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E66BFFF75D3C54F3037929EC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = WatchApp;
+			platformFilter = ios;
+			target = B74DDF2E95AC12EEDB8768AD /* WatchApp */;
+			targetProxy = 53B77CC75240E381B6C4BAD2 /* PBXContainerItemProxy */;
+		};
+		F1EE1CEE1B4284D7CE5D3AF3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = WatchApp;
+			target = B74DDF2E95AC12EEDB8768AD /* WatchApp */;
+			targetProxy = D0665CB02662B3D87AC2B0B7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
@@ -183,6 +393,26 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		2D2B9795DBDA04EAE56A6100 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.twentyeightgame.app.watchkitapp.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = WatchApp;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
 		504EC3141FED79650016851F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -334,9 +564,107 @@
 			};
 			name = Release;
 		};
+		932D683EE622F72F73DAFF7F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.twentyeightgame.app.watchkitapp.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = WatchApp;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		F56F3A8F629FA3D5ED3A3994 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Kunukku 28";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.twentyeightgame.app;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.twentyeightgame.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		FECB7CD4A0F84271F63E4D46 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Kunukku 28";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.twentyeightgame.app;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.twentyeightgame.app.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		1A953C665B113352B447F4A4 /* Build configuration list for PBXNativeTarget "WatchUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2D2B9795DBDA04EAE56A6100 /* Debug */,
+				932D683EE622F72F73DAFF7F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		23C8411CD6D2D141C473F1F3 /* Build configuration list for PBXNativeTarget "WatchApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FECB7CD4A0F84271F63E4D46 /* Debug */,
+				F56F3A8F629FA3D5ED3A3994 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		504EC2FF1FED79650016851F /* Build configuration list for PBXProject "App" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -358,6 +686,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		7C915558D54B21F37576FE44 /* XCLocalSwiftPackageReference "WatchEngine" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = WatchEngine;
+		};
 		D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "CapApp-SPM";
@@ -369,6 +701,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */;
 			productName = "CapApp-SPM";
+		};
+		E08AD3C8EB0CC7E43E588FA7 /* TwentyEightEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7C915558D54B21F37576FE44 /* XCLocalSwiftPackageReference "WatchEngine" */;
+			productName = TwentyEightEngine;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
