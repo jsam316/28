@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useOnlineGame } from '../hooks/useOnlineGame';
 import { APP_NAME } from '../utils/appName';
 import { GameScreen } from './GameScreen';
+import { InviteButton } from './InviteButton';
 
 interface OnlineGameProps {
   name: string;
@@ -95,7 +96,7 @@ export function OnlineGame({ name, roomCode, create, onExit }: OnlineGameProps) 
     return (
       <div className="home">
         <h1>Room {roomCode}</h1>
-        <p className="subtitle">Share this code with 3 friends, or start with bots filling empty seats.</p>
+        <p className="subtitle">Invite up to 3 friends, or start with bots filling empty seats.</p>
         {reconnectBanner && (
           <div className="connection-banner" role="status">
             {reconnectBanner}
@@ -124,6 +125,7 @@ export function OnlineGame({ name, roomCode, create, onExit }: OnlineGameProps) 
               </li>
             ))}
           </ul>
+          {room.seats.some((s) => !s.name) && <InviteButton roomCode={roomCode} />}
         </div>
         {isHost ? (
           <div className="home-section">

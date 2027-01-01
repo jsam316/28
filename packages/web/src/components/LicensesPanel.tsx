@@ -6,6 +6,7 @@ import react from '../../../../node_modules/react/LICENSE?raw';
 import socketIo from '../../../../node_modules/socket.io-client/LICENSE?raw';
 import componentEmitter from '../../../../node_modules/@socket.io/component-emitter/LICENSE?raw';
 import capacitor from '../../../../node_modules/@capacitor/core/LICENSE?raw';
+import capacitorPlugins from '../../../../node_modules/@capacitor/app/LICENSE?raw';
 import workbox from '../../../../node_modules/workbox-window/LICENSE?raw';
 import pwa from '../../../../node_modules/vite-plugin-pwa/LICENSE?raw';
 // Vite's own LICENSE file also covers its build tools, which do not ship.
@@ -32,7 +33,10 @@ const NOTICES = [
   // The website works offline through a service worker; the iOS app has its
   // pages built in and runs inside Capacitor instead.
   ...(__IOS_APP__
-    ? [{ name: 'Capacitor', use: '@capacitor/core, ios, preferences', license: 'MIT', text: capacitor }]
+    ? [
+        { name: 'Capacitor', use: '@capacitor/core, ios', license: 'MIT', text: capacitor },
+        { name: 'Capacitor plugins', use: '@capacitor/app, haptics, preferences, share', license: 'MIT', text: capacitorPlugins },
+      ]
     : [
         { name: 'Workbox', use: 'Offline play', license: 'MIT', text: workbox },
         { name: 'Vite PWA', use: 'App updates', license: 'MIT', text: pwa },

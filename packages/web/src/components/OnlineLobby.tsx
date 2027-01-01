@@ -36,7 +36,7 @@ export function OnlineLobby({ name, onJoined, onExit }: OnlineLobbyProps) {
 
       <div className="home-section">
         <h2>Host a new table</h2>
-        <p>Creates a room and invites 3 others to join with a code.</p>
+        <p>Creates a room that 3 friends can join with a link or a code.</p>
         <button type="button" className="btn btn-primary" onClick={() => onJoined(randomRoomCode(), true)}>
           Create room
         </button>
