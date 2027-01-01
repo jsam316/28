@@ -28,7 +28,7 @@ struct TableButtonStyle: ButtonStyle {
             .lineLimit(1)
             .minimumScaleFactor(0.7)
             .padding(.horizontal, 8)
-            .frame(maxWidth: .infinity, minHeight: 32)
+            .frame(maxWidth: .infinity, minHeight: 28)
             .foregroundStyle(kind == .gold ? Color.black : .white)
             .background(background, in: Capsule())
             .opacity(!isEnabled ? 0.35 : configuration.isPressed ? 0.7 : 1)

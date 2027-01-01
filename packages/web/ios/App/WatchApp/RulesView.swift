@@ -4,7 +4,7 @@ import SwiftUI
 /// (packages/web/src/components/RulesPanel.tsx).
 struct RulesView: View {
     private let rules: [(title: String, text: String)] = [
-        ("Controls", "Tap a card or turn the Digital Crown to pick it. Tap it again, or use the gold button, to play it."),
+        ("Controls", "Tap a card or turn the Digital Crown to pick it. Tap it again, or use the gold button, to play it. At the top, the number beside the gold card is your base cards, and the next is your points this round."),
         ("Cards", "You and Rajan play Anitha and Deepa. In every suit the order is J, 9, A, 10, K, Q, 8, 7. A Jack is worth 3 points, a 9 is worth 2, an Ace or 10 is worth 1: 28 in all."),
         ("Bidding", "Bid how many points your side will take, from 14. To raise over your partner, bid 20 or more. After all eight cards are dealt, bids start at 24."),
         ("Trump", "The leading bidder sets a card aside. Its suit is the trump, which has no power until someone calls for it."),

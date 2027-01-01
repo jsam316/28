@@ -41,6 +41,7 @@ final class PlayTests: XCTestCase {
                 playByTappingACard()
             } else {
                 button(id).tap()
+                if id == "play" && seen.insert("kai").inserted { shoot("kai") }
             }
         }
         XCTAssert(seen.isSuperset(of: ["bid", "set-aside", "call-trump", "play"]), "Only saw \(seen)")

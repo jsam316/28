@@ -4,6 +4,7 @@ import WatchKit
 
 struct GameView: View {
     @Environment(GameModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
     /// What the Digital Crown moves: the picked card, or the bid.
     @State private var crown = 0.0
 
@@ -13,7 +14,10 @@ struct GameView: View {
                 if state.phase == .roundEnd, model.resting == nil, let result = state.lastResult {
                     RoundEndView(state: state, result: result)
                 } else {
-                    table(state)
+                    // The table needs the whole screen, so sizes follow from it.
+                    GeometryReader { space in table(state, space.size) }
+                        .ignoresSafeArea()
+                        .toolbar(.hidden, for: .navigationBar)
                 }
             }
         }
@@ -22,10 +26,12 @@ struct GameView: View {
         .onDisappear { model.pause() }
     }
 
-    private func table(_ state: GameState) -> some View {
+    private func table(_ state: GameState, _ screen: CGSize) -> some View {
         let options = model.isYourTurn ? cardOptions(state) : []
         let selected = options.isEmpty ? nil : options[min(max(Int(crown.rounded()), 0), options.count - 1)]
         return VStack(spacing: 3) {
+            header(state)
+                .frame(height: screen.height * 0.15)
             ScoreStrip(state: state)
             Group {
                 if let reason = model.redealt, model.resting == nil {
@@ -46,7 +52,8 @@ struct GameView: View {
                 cards: model.hand,
                 options: options.isEmpty ? nil : options,
                 selected: selected,
-                setAside: state.trump.chosenBySeat == GameModel.you && !state.trump.revealed ? state.trump.card : nil
+                setAside: state.trump.chosenBySeat == GameModel.you && !state.trump.revealed ? state.trump.card : nil,
+                cardWidth: screen.width * 0.22
             ) { card in
                 if card == selected {
                     use(card, state)
@@ -56,19 +63,34 @@ struct GameView: View {
             }
         }
         .padding(.horizontal, 4)
-        .ignoresSafeArea(edges: .bottom)
-        .padding(.bottom, 6)
-        .navigationTitle(title(state))
-        .navigationBarTitleDisplayMode(.inline)
+        .padding(.bottom, screen.height * 0.03)
         .focusable()
         .digitalCrownRotation(
             $crown, from: 0, through: Double(crownSteps(state, options)), by: 1, sensitivity: .low,
             isContinuous: false, isHapticFeedbackEnabled: true
         )
-        .scrollIndicators(.hidden)
         // Every turn starts on the first choice.
         .onChange(of: model.isYourTurn) { crown = 0 }
         .onChange(of: state.phase) { crown = 0 }
+    }
+
+    /// Sits beside the clock, which the system draws at the top right.
+    private func header(_ state: GameState) -> some View {
+        HStack(spacing: 6) {
+            Button { dismiss() } label: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 13, weight: .bold))
+                    .frame(width: 26, height: 26)
+                    .background(.white.opacity(0.15), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Leave the table")
+            Text(title(state))
+                .font(.system(size: 14, weight: .semibold, design: .serif))
+                .foregroundStyle(Color.goldLight)
+            Spacer()
+        }
+        .padding(.leading, 12)
     }
 
     private func title(_ state: GameState) -> String {
@@ -129,7 +151,7 @@ private struct ScoreStrip: View {
             Text(name).foregroundStyle(color)
             Image(systemName: "rectangle.portrait.fill").font(.system(size: 9)).foregroundStyle(Color.gold)
             Text("\(state.baseCards[team])")
-            Text("· \(points) pts").foregroundStyle(.secondary)
+            Text("· \(points)").foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(name): \(state.baseCards[team]) base cards, \(points) points this round")
@@ -211,7 +233,7 @@ private struct TrumpPicker: View {
 
     var body: some View {
         VStack(spacing: 6) {
-            Text("Set a card aside. Its suit is the trump.")
+            Text("Pick a card to set the trump")
                 .font(.system(size: 13, design: .serif))
                 .foregroundStyle(Color.goldLight)
                 .multilineTextAlignment(.center)
@@ -236,7 +258,7 @@ private struct TableView: View {
     var body: some View {
         GeometryReader { space in
             let size = space.size
-            let cardWidth = min(30, size.height * 0.36)
+            let cardWidth = size.height * 0.31
             ZStack {
                 RoundedRectangle(cornerRadius: 14)
                     .fill(Color.felt.gradient)
@@ -287,18 +309,19 @@ private struct TableView: View {
     private func badgePosition(_ seat: Seat, _ size: CGSize) -> CGPoint {
         switch seat {
         case 1: CGPoint(x: size.width - 17, y: size.height * 0.36)
-        case 2: CGPoint(x: size.width / 2 - 38, y: 16)
+        case 2: CGPoint(x: size.width / 2 - size.height * 0.31, y: 16)
         default: CGPoint(x: 17, y: size.height * 0.36)
         }
     }
 
     private func cardPosition(_ seat: Seat, _ size: CGSize, _ width: CGFloat) -> CGPoint {
         let centre = CGPoint(x: size.width / 2, y: size.height * 0.4)
+        let side = width * 1.15
         return switch seat {
         case 0: CGPoint(x: centre.x, y: size.height - width * 0.7 - 4)
-        case 1: CGPoint(x: centre.x + width * 1.1, y: centre.y + 4)
+        case 1: CGPoint(x: centre.x + side, y: centre.y + 4)
         case 2: CGPoint(x: centre.x, y: width * 0.7 + 4)
-        default: CGPoint(x: centre.x - width * 1.1, y: centre.y + 4)
+        default: CGPoint(x: centre.x - side, y: centre.y + 4)
         }
     }
 }

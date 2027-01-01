@@ -12,22 +12,30 @@ mkdir -p "$OUT"
 npm run build:ios -w packages/web
 (cd packages/web && npx cap sync ios)
 
-# The smallest screen, where the layout is most likely to break.
 WATCHES=$(xcrun simctl list devices available | grep 'Apple Watch')
 echo "$WATCHES"
-DEVICE=$({ grep '(40mm)' <<< "$WATCHES" || echo "$WATCHES"; } | head -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')
 
-result=0
-xcodebuild -project "$APP_DIR/App.xcodeproj" -scheme WatchApp -configuration Debug \
-  -destination "platform=watchOS Simulator,id=$DEVICE" -derivedDataPath build/watch \
-  -resultBundlePath "$OUT/result.xcresult" CODE_SIGNING_ALLOWED=NO -quiet test || result=$?
+test_on() {
+  xcodebuild -project "$APP_DIR/App.xcodeproj" -scheme WatchApp -configuration Debug \
+    -destination "platform=watchOS Simulator,id=$1" -derivedDataPath build/watch \
+    -resultBundlePath "$2.xcresult" CODE_SIGNING_ALLOWED=NO -quiet test
+}
 
-xcrun xcresulttool export attachments --path "$OUT/result.xcresult" --output-path "$OUT/shots" || true
-if [ $result -ne 0 ]; then
-  xcrun xcresulttool get test-results tests --path "$OUT/result.xcresult" || true
-  for report in ~/Library/Logs/DiagnosticReports/WatchApp*; do
-    [ -e "$report" ] && head -c 12000 "$report"
-  done
-fi
-rm -rf "$OUT/result.xcresult"
-exit $result
+# The smallest screen, where the layout is most likely to break, and a large one.
+failed=0
+for size in 40mm 46mm; do
+  device=$(grep "($size)" <<< "$WATCHES" | head -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')
+  passed=yes
+  test_on "$device" "$OUT/$size" || passed=no
+  echo "$size passed: $passed"
+  xcrun xcresulttool export attachments --path "$OUT/$size.xcresult" --output-path "$OUT/$size" || true
+  if [ $passed = no ]; then
+    failed=1
+    xcrun xcresulttool get test-results tests --path "$OUT/$size.xcresult" || true
+    for report in ~/Library/Logs/DiagnosticReports/WatchApp*; do
+      [ -e "$report" ] && head -c 12000 "$report"
+    done
+  fi
+  rm -rf "$OUT/$size.xcresult"
+done
+exit $failed

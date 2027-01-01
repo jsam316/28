@@ -39,6 +39,7 @@ struct HomeView: View {
                 Button("How to play") { path = [.rules] }
             }
             .navigationTitle("Kunukku 28")
+            .navigationBarTitleDisplayMode(.inline)
             .containerBackground(Color.feltDark.gradient, for: .navigation)
             .navigationDestination(for: Screen.self) { screen in
                 switch screen {

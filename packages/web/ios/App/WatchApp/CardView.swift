@@ -31,7 +31,7 @@ struct CardView: View {
             }
             .foregroundStyle(card.suit.isRed ? Color.cardRed : .cardBlack)
             .overlay {
-                if dimmed { RoundedRectangle(cornerRadius: width * 0.14).fill(.black.opacity(0.5)) }
+                if dimmed { RoundedRectangle(cornerRadius: width * 0.14).fill(.black.opacity(0.55)) }
             }
             .overlay {
                 RoundedRectangle(cornerRadius: width * 0.14)
@@ -47,6 +47,14 @@ extension Card {
     var spokenName: String { "\(rank.name) of \(suit.name)" }
 }
 
+/// Leaves the card as it is: the built-in styles turn disabled buttons
+/// see-through, which makes overlapping cards unreadable.
+private struct CardButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.contentShape(Rectangle())
+    }
+}
+
 /// Your cards in a row, overlapping to fit. Tap one to pick it, or turn the
 /// Digital Crown; tap the picked card again to use it.
 struct HandView: View {
@@ -56,10 +64,10 @@ struct HandView: View {
     let selected: Card?
     /// The trump you set aside, outlined while it is hidden from the others.
     let setAside: Card?
+    let cardWidth: CGFloat
     let tap: (Card) -> Void
 
-    private let cardWidth: CGFloat = 36
-    static let height: CGFloat = 60
+    private let lift: CGFloat = 9
 
     var body: some View {
         GeometryReader { space in
@@ -72,15 +80,15 @@ struct HandView: View {
                     Button { tap(card) } label: {
                         CardView(card: card, width: cardWidth, dimmed: !usable, outlined: card == setAside)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(CardButtonStyle())
                     .disabled(options?.contains(card) != true)
                     .accessibilityIdentifier(options?.contains(card) == true ? "card-usable" : "card")
                     .accessibilityAddTraits(card == selected ? .isSelected : [])
-                    .offset(x: start + step * CGFloat(index), y: card == selected ? 0 : 9)
+                    .offset(x: start + step * CGFloat(index), y: card == selected ? 0 : lift)
                 }
             }
         }
-        .frame(height: Self.height)
+        .frame(height: cardWidth * 1.4 + lift)
         .animation(.snappy(duration: 0.2), value: selected)
         .animation(.snappy(duration: 0.25), value: cards)
     }
