@@ -1,7 +1,8 @@
 #!/bin/bash
 # Builds the watch app, plays a round of it in an Apple Watch simulator, and
-# saves the screenshots to $1. $2 is the screen size. Used by the iOS workflow; needs macOS with Xcode. Run from
-# the repository root after `npm ci` and building the engine.
+# saves the screenshots to $1. $2 is the screen size, such as 46mm. Used by the
+# iOS workflow; needs macOS with Xcode. Run from the repository root after
+# `npm ci` and building the engine.
 set -euo pipefail
 
 APP_DIR=packages/web/ios/App
@@ -17,10 +18,20 @@ WATCHES=$(xcrun simctl list devices available | grep 'Apple Watch')
 echo "$WATCHES"
 DEVICE=$(grep "($SIZE)" <<< "$WATCHES" | head -1 | grep -oE '[0-9A-F]{8}-[0-9A-F-]{27}')
 
+# Start the watch before the build, so that it has settled when the test needs
+# it: a watch still starting up refuses to open apps. The wait has a limit
+# in case it never reports ready.
+xcrun simctl boot "$DEVICE"
+build() {
+  xcodebuild -project "$APP_DIR/App.xcodeproj" -scheme WatchApp -configuration Debug \
+    -destination "platform=watchOS Simulator,id=$DEVICE" -derivedDataPath build/watch \
+    CODE_SIGNING_ALLOWED=NO -quiet "$@"
+}
+build build-for-testing
+perl -e 'alarm 180; exec @ARGV' xcrun simctl bootstatus "$DEVICE" || echo 'Gave up waiting for the watch to start.'
+
 passed=yes
-xcodebuild -project "$APP_DIR/App.xcodeproj" -scheme WatchApp -configuration Debug \
-  -destination "platform=watchOS Simulator,id=$DEVICE" -derivedDataPath build/watch \
-  -resultBundlePath "$OUT/result.xcresult" CODE_SIGNING_ALLOWED=NO -quiet test || passed=no
+build -resultBundlePath "$OUT/result.xcresult" test-without-building || passed=no
 echo "$SIZE passed: $passed"
 
 xcrun xcresulttool export attachments --path "$OUT/result.xcresult" --output-path "$OUT/$SIZE" || true
