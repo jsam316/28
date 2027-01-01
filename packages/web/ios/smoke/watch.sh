@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the watch app, plays a round of it in an Apple Watch simulator, and
-# saves the screenshots to $1. $2 is the screen size, such as 46mm. Used by the
+# saves the screenshots to $1. $2 is the screen size, such as 44mm. Used by the
 # iOS workflow; needs macOS with Xcode. Run from the repository root after
 # `npm ci` and building the engine.
 set -euo pipefail
@@ -28,7 +28,7 @@ build() {
 # One heavy thing at a time, or GitHub's Macs grind to a halt: build, then start
 # the watch and let it settle (until then it refuses to open apps), then test.
 build build-for-testing
-limit 300 xcrun simctl bootstatus "$DEVICE" -b || echo 'Gave up waiting for the watch to start.'
+limit 300 xcrun simctl bootstatus "$DEVICE" -b > /dev/null || echo 'Gave up waiting for the watch to start.'
 
 # What the Mac is busy with, in case the test stalls.
 (while sleep 20; do date; top -l 1 -o mem -n 8 -stats pid,command,cpu,mem | tail -n +4; done) > "$OUT/load.txt" &

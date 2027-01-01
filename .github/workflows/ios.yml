@@ -65,14 +65,15 @@ jobs:
       - run: packages/web/ios/App/WatchEngine/parity/check.sh
 
   # Plays a round on the smallest watch, where the layout is most likely to
-  # break, and on a large one.
+  # break, and on a larger one. Both are SE models: GitHub's Macs are too small
+  # for the 42mm, 46mm and 49mm simulators, which stall before the test opens.
   watch:
     runs-on: xcode-27
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        size: [40mm, 46mm]
+        size: [40mm, 44mm]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
