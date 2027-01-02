@@ -36,6 +36,8 @@ A web app for **28 (Twenty-Eight)**, the card game played across Kerala.
 
 - **Guided first game** — one fixed round that explains each move as it is played
   (`src/utils/guidedGame.ts`), offered to new players on the home screen and under How to play.
+- **Privacy and support pages** — `packages/web/public/privacy.html` and `support.html`, which the App
+  Store listing links to. Change the privacy page whenever what the game or server stores changes.
 - **Statistics** — rounds, bids and streaks are counted on the player's own device
   (`src/utils/tally.ts`) as each round is settled, and shown from the home screen.
 - **Invites** — the Invite button in a room shares a link (`?room=CODE`) that opens the website and

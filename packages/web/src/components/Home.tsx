@@ -24,6 +24,9 @@ interface Settings {
   difficulty: BotDifficulty;
 }
 
+// The app opens these in the browser, from the website.
+const PAGES = __IOS_APP__ ? (import.meta.env.VITE_SITE_URL as string) : './';
+
 const DEFAULT_SETTINGS: Settings = { name: '', baseCards: 6, difficulty: 'regular' };
 
 function describeSaved(saved: SavedLocalGame): string {
@@ -184,6 +187,14 @@ export function Home({ onPlaySolo, onResumeSolo, onGuided, onGoOnline }: HomePro
         <button type="button" className="btn-link" onClick={() => setShowLicenses(true)}>
           Acknowledgements
         </button>
+        {' · '}
+        <a className="btn-link" href={`${PAGES}privacy.html`} target="_blank" rel="noreferrer">
+          Privacy
+        </a>
+        {' · '}
+        <a className="btn-link" href={`${PAGES}support.html`} target="_blank" rel="noreferrer">
+          Support
+        </a>
       </p>
 
       {showRules && <RulesPanel onClose={closeRules} onGuided={() => onGuided(name || 'You')} />}

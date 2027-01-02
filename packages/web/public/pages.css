@@ -1,0 +1,60 @@
+/* The privacy and support pages, which stand apart from the game. */
+body {
+  margin: 0;
+  background: #06170f;
+  color: #e6ebe7;
+  font: 1.05rem/1.6 -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+h1,
+h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f2d886;
+  line-height: 1.25;
+}
+
+h2 {
+  margin-top: 2.2rem;
+}
+
+h3 {
+  margin: 1.5rem 0 0;
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+h3 + p {
+  margin-top: 0.25rem;
+}
+
+a {
+  color: #f2d886;
+}
+
+li {
+  margin: 0.4rem 0;
+}
+
+.date {
+  margin-top: -0.75rem;
+  color: #a9b8b0;
+}
+
+.summary {
+  padding: 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 12px;
+  background: #0f2a20;
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
