@@ -36,6 +36,8 @@ final class PlayTests: XCTestCase {
             let choices = ["pass", "set-aside", "call-trump", "play"]
             guard var id = choices.first(where: { button($0).exists }) else { continue }
             if id == "pass" && !seen.contains("bid") { id = "bid" }
+            // Both buttons appear together, perhaps just after the look for "call-trump".
+            if id == "play" && button("call-trump").exists { id = "call-trump" }
             if seen.insert(id).inserted { shoot(id) }
             if id == "play" && seen.insert("card").inserted {
                 playByTappingACard()
