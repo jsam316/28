@@ -2,11 +2,13 @@ import { useEffect, useRef } from 'react';
 
 interface RulesPanelProps {
   onClose: () => void;
+  // Starts the guided game. Left out at the table, where it would end the game.
+  onGuided?: () => void;
 }
 
 // The rules of 28 as this app plays them, house rules included. Opened from
 // the home screen and from the table.
-export function RulesPanel({ onClose }: RulesPanelProps) {
+export function RulesPanel({ onClose, onGuided }: RulesPanelProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -34,6 +36,11 @@ export function RulesPanel({ onClose }: RulesPanelProps) {
           </button>
         </div>
         <div className="rules-body">
+          {onGuided && (
+            <button type="button" className="btn btn-secondary rules-guided" onClick={onGuided}>
+              Learn by playing a guided game
+            </button>
+          )}
           <section>
             <h3>The deck and the points</h3>
             <p>

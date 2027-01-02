@@ -1,5 +1,7 @@
 import { isRaisingOverPartner, minNextBid, type BiddingState, type Player, type Seat } from '@twenty-eight/engine';
 
+import type { Guide } from '../utils/guidedGame';
+
 interface BiddingPanelProps {
   bidding: BiddingState;
   you: Seat;
@@ -8,6 +10,7 @@ interface BiddingPanelProps {
   canDemandRedeal: boolean;
   onBid: (value: 'pass' | number) => void;
   onRedeal: () => void;
+  guide?: Guide;
 }
 
 export function BiddingPanel({
@@ -18,6 +21,7 @@ export function BiddingPanel({
   canDemandRedeal,
   onBid,
   onRedeal,
+  guide,
 }: BiddingPanelProps) {
   const isYourTurn = bidding.turnSeat === you && !bidding.passed[you];
   // The opener may not pass: with no bid or pass yet in round one, the only
@@ -28,6 +32,8 @@ export function BiddingPanel({
   const nextBid = minNextBid(bidding.currentBid, bidding.minBid, secondBatchDealt, raisingOverPartner);
   const options: number[] = [];
   for (let v = nextBid; v <= Math.min(bidding.maxBid, nextBid + 5); v++) options.push(v);
+  // A guide allows one answer, so only that one is offered.
+  const offered = (value: 'pass' | number) => !guide || guide.bid === value;
 
   const turnName = players.find((p) => p.seat === bidding.turnSeat)?.name ?? '';
   const passLabel = secondBatchDealt && bidding.currentBidderSeat === you ? 'Hold my bid' : 'Pass';
@@ -36,7 +42,7 @@ export function BiddingPanel({
     <div className="bidding-panel">
       <div className="bidding-stage">
         {secondBatchDealt ? 'Second round — bids of 24 to 28, or let it stand' : 'First round — bidding opens at 14'}
-        <div className="bidding-stakes-note">Stakes: 20–23 bids double (2 cards), 24+ quadruple (4 cards)</div>
+        {!guide && <div className="bidding-stakes-note">Stakes: 20–23 bids double (2 cards), 24+ quadruple (4 cards)</div>}
       </div>
       <div className="bidding-status">
         <strong>{bidding.currentBid === null ? 'No bid yet' : `Current bid: ${bidding.currentBid}`}</strong>
@@ -53,7 +59,7 @@ export function BiddingPanel({
           </button>
         </div>
       )}
-      {isYourTurn && mustOpen && (
+      {isYourTurn && mustOpen && !guide && (
         <div className="bidding-stakes-note">You open the bidding — you must bid (no passing).</div>
       )}
       {isYourTurn && raisingOverPartner && !secondBatchDealt && (
@@ -61,17 +67,17 @@ export function BiddingPanel({
       )}
       {isYourTurn && (
         <div className="bidding-actions">
-          {!mustOpen && (
+          {!mustOpen && offered('pass') && (
             <button type="button" className="btn btn-pass" onClick={() => onBid('pass')}>
               {passLabel}
             </button>
           )}
-          {options.map((v) => (
+          {options.filter(offered).map((v) => (
             <button key={v} type="button" className="btn btn-bid" onClick={() => onBid(v)}>
               Bid {v}
             </button>
           ))}
-          {bidding.maxBid > nextBid + 5 && (
+          {bidding.maxBid > nextBid + 5 && offered(bidding.maxBid) && (
             <button type="button" className="btn btn-bid" onClick={() => onBid(bidding.maxBid)}>
               Bid {bidding.maxBid} (max)
             </button>

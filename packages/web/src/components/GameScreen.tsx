@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { bidTierStake, getCurrentActorSeat, type Card, type PlayerView, type Seat } from '@twenty-eight/engine';
 import { PlayerSeat } from './PlayerSeat';
 import { seatPosition } from '../utils/seats';
@@ -13,6 +13,7 @@ import { LogPanel } from './LogPanel';
 import { SoundToggle } from './SoundToggle';
 import { useGameSounds } from '../hooks/useGameSounds';
 import { useRecordRounds } from '../hooks/useRecordRounds';
+import type { Guide } from '../utils/guidedGame';
 import type { GameMode } from '../utils/tally';
 import { useCardHotkeys } from '../hooks/useCardHotkeys';
 
@@ -27,8 +28,8 @@ export interface GameScreenActions {
 
 interface GameScreenProps {
   view: PlayerView;
-  // Which of the player's statistics the rounds count towards.
-  mode: GameMode;
+  // Which of the player's statistics the rounds count towards, if any.
+  mode: GameMode | null;
   actions: GameScreenActions;
   waitingForHostMessage?: string;
   onExit?: () => void;
@@ -38,6 +39,11 @@ interface GameScreenProps {
   // A rejected action (an illegal card, a refused call): shown briefly so a
   // tap that did nothing is never silent.
   notice?: string | null;
+  // For the guided first game: what the player is told, the only thing they may
+  // do, and what to show at the end instead of the usual result.
+  coach?: ReactNode;
+  guide?: Guide;
+  ending?: ReactNode;
 }
 
 // Hold the table long enough for the final kai to rest and sweep before the
@@ -75,7 +81,7 @@ function useRevealedAside(view: PlayerView): Card | null {
   return card;
 }
 
-export function GameScreen({ view, mode, actions, waitingForHostMessage, onExit, exitLabel = 'Home', banner, notice }: GameScreenProps) {
+export function GameScreen({ view, mode, actions, waitingForHostMessage, onExit, exitLabel = 'Home', banner, notice, coach, guide, ending }: GameScreenProps) {
   const { you, players } = view;
   const currentTurnSeat = getCurrentActorSeat(view);
   const lastResult = view.history[view.history.length - 1];
@@ -121,7 +127,7 @@ export function GameScreen({ view, mode, actions, waitingForHostMessage, onExit,
   useRecordRounds(view, mode);
   useGameSounds(view, ROUND_END_REVEAL_DELAY_MS);
   useCardHotkeys({
-    enabled: view.phase === 'playing' && currentTurnSeat === you && !showRules && !showLog,
+    enabled: view.phase === 'playing' && currentTurnSeat === you && !guide && !showRules && !showLog,
     hand: displayHand,
     legalCards: view.legalCards,
     canCallTrump: view.canRequestTrumpReveal,
@@ -162,7 +168,8 @@ export function GameScreen({ view, mode, actions, waitingForHostMessage, onExit,
         history={view.history}
       />
 
-      <Ticker log={view.log} />
+      {/* With a coach, its text takes the room of the latest event and the trump line. */}
+      {!coach && <Ticker log={view.log} />}
       {/* Screen readers hear the latest event without the scrolling ticker. */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {latestLine}
@@ -174,7 +181,7 @@ export function GameScreen({ view, mode, actions, waitingForHostMessage, onExit,
         </div>
       )}
 
-      {view.phase === 'playing' && view.bidding.currentBidderSeat !== null && (
+      {!coach && view.phase === 'playing' && view.bidding.currentBidderSeat !== null && (
         <TrumpBanner
           declarerName={players.find((p) => p.seat === view.bidding.currentBidderSeat)?.name ?? 'The declarer'}
           bid={view.bidding.currentBid ?? 0}
@@ -205,18 +212,20 @@ export function GameScreen({ view, mode, actions, waitingForHostMessage, onExit,
         )}
       </div>
 
+      {coach}
+
       <div className="bottom-panel">
-        <BottomPanel view={view} displayHand={displayHand} currentTurnSeat={currentTurnSeat} actions={actions} />
+        <BottomPanel view={view} guide={guide} displayHand={displayHand} currentTurnSeat={currentTurnSeat} actions={actions} />
       </div>
 
-      {revealOverlay && view.phase === 'round_end' && lastResult && (
+      {revealOverlay && view.phase === 'round_end' && lastResult && (ending ?? (
         <RoundEndOverlay
           result={lastResult}
           players={players}
           onContinue={actions.nextRound}
           waitingMessage={actions.nextRound ? undefined : waitingForHostMessage}
         />
-      )}
+      ))}
 
       {toast && (
         <div className="notice-toast" role="alert">

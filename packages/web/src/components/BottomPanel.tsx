@@ -5,12 +5,14 @@ import { Hand } from './Hand';
 import { PlayingCard } from './Card';
 import type { GameScreenActions } from './GameScreen';
 import { suitName, suitSymbol } from '../utils/cards';
+import type { Guide } from '../utils/guidedGame';
 
 interface BottomPanelProps {
   view: PlayerView;
   displayHand: Card[];
   currentTurnSeat: Seat | null;
   actions: GameScreenActions;
+  guide?: Guide;
 }
 
 // What the player needs to know when they cannot follow suit: whether their
@@ -87,7 +89,7 @@ function redealNotice(view: PlayerView): string | null {
 
 // Whatever the viewer can do right now: bid, set a trump aside, call for the
 // trump, or play a card - with their hand underneath.
-export function BottomPanel({ view, displayHand, currentTurnSeat, actions }: BottomPanelProps) {
+export function BottomPanel({ view, displayHand, currentTurnSeat, actions, guide }: BottomPanelProps) {
   const { you, players } = view;
 
   const handPreview = (
@@ -97,6 +99,8 @@ export function BottomPanel({ view, displayHand, currentTurnSeat, actions }: Bot
       ))}
     </div>
   );
+
+  if (guide?.reading) return handPreview;
 
   if (view.phase === 'bidding') {
     const notice = redealNotice(view);
@@ -114,6 +118,7 @@ export function BottomPanel({ view, displayHand, currentTurnSeat, actions }: Bot
           secondBatchDealt={view.secondBatchDealt}
           canDemandRedeal={view.canDemandRedeal}
           onBid={actions.bid}
+          guide={guide}
           onRedeal={actions.redeal}
         />
         {handPreview}
@@ -123,7 +128,7 @@ export function BottomPanel({ view, displayHand, currentTurnSeat, actions }: Bot
 
   if (view.phase === 'trump_selection') {
     if (view.bidding.currentBidderSeat === you) {
-      return <TrumpPanel hand={view.hand} bidAmount={view.bidding.currentBid ?? 0} onChoose={actions.pickTrump} />;
+      return <TrumpPanel hand={view.hand} bidAmount={view.bidding.currentBid ?? 0} onChoose={actions.pickTrump} guide={guide} />;
     }
     return (
       <>
@@ -137,8 +142,10 @@ export function BottomPanel({ view, displayHand, currentTurnSeat, actions }: Bot
 
   if (view.phase === 'playing') {
     const yourTurn = currentTurnSeat === you;
-    const hint = yourTurn ? voidHint(view) : null;
-    const lead = yourTurn ? leadHint(view) : null;
+    // The guide says it in its own words.
+    const hint = yourTurn && !guide ? voidHint(view) : null;
+    const lead = yourTurn && !guide ? leadHint(view) : null;
+    const legalCards = guide ? view.legalCards.filter((c) => cardId(c) === guide.card) : view.legalCards;
     return (
       <>
         {(hint || lead) && (
@@ -146,16 +153,16 @@ export function BottomPanel({ view, displayHand, currentTurnSeat, actions }: Bot
             {hint?.text ?? lead}
           </div>
         )}
-        {view.canRequestTrumpReveal && (
+        {view.canRequestTrumpReveal && (!guide || guide.callTrump) && (
           <button type="button" className="btn btn-call-trump" onClick={actions.callTrump}>
             Call for trump <kbd className="key-hint">T</kbd>
           </button>
         )}
         <Hand
           cards={displayHand}
-          legalCards={view.legalCards}
+          legalCards={legalCards}
           canPlay={yourTurn}
-          highlightSuit={hint?.cutSuit ?? null}
+          highlightSuit={guide ? (legalCards[0]?.suit ?? null) : (hint?.cutSuit ?? null)}
           onPlay={actions.play}
         />
       </>
