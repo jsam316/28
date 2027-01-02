@@ -34,6 +34,8 @@ A web app for **28 (Twenty-Eight)**, the card game played across Kerala.
   for 20 seconds (and can reclaim it any time after, as long as the room lives) before a bot fills
   in; the lobby pre-warms the free-tier server and says so if it is still waking up.
 
+- **Guided first game** — one fixed round that explains each move as it is played
+  (`src/utils/guidedGame.ts`), offered to new players on the home screen and under How to play.
 - **Statistics** — rounds, bids and streaks are counted on the player's own device
   (`src/utils/tally.ts`) as each round is settled, and shown from the home screen.
 - **Invites** — the Invite button in a room shares a link (`?room=CODE`) that opens the website and
@@ -109,7 +111,7 @@ npx cap open ios                      # needs a Mac with Xcode 27
   anything below is shown an "update" screen. When you raise `PROTOCOL_VERSION`, leave the minimum
   alone unless older apps would play by the wrong rules.
 - **Checks.** The `iOS` workflow builds the app on a Mac and plays it in a simulator (solo, resume
-  after a restart, online against a local server, an invite link, and the statistics screen), then keeps the screenshots.
+  after a restart, online against a local server, an invite link, the statistics screen, and the guided game), then keeps the screenshots.
 - **TestFlight.** Run the `TestFlight` workflow from the Actions tab to build `main` and upload it
   to App Store Connect. Its credentials live in a GitHub environment called `testflight` (listed at
   the top of the workflow), which should only allow the `main` branch.

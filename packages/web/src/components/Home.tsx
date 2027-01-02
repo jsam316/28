@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { BotDifficulty } from '@twenty-eight/engine';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import { APP_NAME } from '../utils/appName';
+import { loadStats } from '../utils/stats';
 import { loadJSON, saveJSON } from '../utils/storage';
 import { type SavedLocalGame, clearSavedLocalGame, loadSavedLocalGame } from '../hooks/useLocalGame';
 import { LicensesPanel } from './LicensesPanel';
@@ -13,6 +14,7 @@ import { PlayingCard } from './Card';
 interface HomeProps {
   onPlaySolo: (name: string, baseCardsPerTeam: number, difficulty: BotDifficulty) => void;
   onResumeSolo: (saved: SavedLocalGame) => void;
+  onGuided: (name: string) => void;
   onGoOnline: (name: string) => void;
 }
 
@@ -29,7 +31,7 @@ function describeSaved(saved: SavedLocalGame): string {
   return `Round ${s.roundNumber} · base cards ${s.baseCards[0]}–${s.baseCards[1]} · ${saved.difficulty} bots`;
 }
 
-export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
+export function Home({ onPlaySolo, onResumeSolo, onGuided, onGoOnline }: HomeProps) {
   const [settings, setSettings] = useState<Settings>(() => ({ ...DEFAULT_SETTINGS, ...loadJSON<Partial<Settings>>('settings', {}) }));
   const [saved, setSaved] = useState<SavedLocalGame | null>(() => loadSavedLocalGame());
   const [showRules, setShowRules] = useState(false);
@@ -38,6 +40,10 @@ export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
   const closeStats = useCallback(() => setShowStats(false), []);
   const [showLicenses, setShowLicenses] = useState(false);
   const closeLicenses = useCallback(() => setShowLicenses(false), []);
+  // Offered until the player finishes it, finishes any round, or says no.
+  const [offerGuided, setOfferGuided] = useState(
+    () => loadJSON<string | null>('guided', null) === null && loadStats().all.rounds === 0 && !loadSavedLocalGame()
+  );
   const online = useOnlineStatus();
 
   useEffect(() => {
@@ -82,6 +88,28 @@ export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
           onChange={(e) => update({ name: e.target.value })}
         />
       </label>
+
+      {offerGuided && (
+        <div className="home-section resume-section">
+          <h2>New to 28?</h2>
+          <p className="resume-summary">Play one round with a guide that explains each move. It takes about three minutes.</p>
+          <div className="resume-actions">
+            <button type="button" className="btn btn-primary" onClick={() => onGuided(name || 'You')}>
+              Start the guide
+            </button>
+            <button
+              type="button"
+              className="btn-link"
+              onClick={() => {
+                saveJSON('guided', 'skipped');
+                setOfferGuided(false);
+              }}
+            >
+              I know the game
+            </button>
+          </div>
+        </div>
+      )}
 
       {saved && (
         <div className="home-section resume-section">
@@ -158,7 +186,7 @@ export function Home({ onPlaySolo, onResumeSolo, onGoOnline }: HomeProps) {
         </button>
       </p>
 
-      {showRules && <RulesPanel onClose={closeRules} />}
+      {showRules && <RulesPanel onClose={closeRules} onGuided={() => onGuided(name || 'You')} />}
       {showStats && <StatsPanel onClose={closeStats} />}
       {showLicenses && <LicensesPanel onClose={closeLicenses} />}
     </div>

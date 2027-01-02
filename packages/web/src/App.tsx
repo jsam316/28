@@ -6,6 +6,7 @@ import { OnlineLobby } from './components/OnlineLobby';
 import { OnlineGame } from './components/OnlineGame';
 import { useLocalGame } from './hooks/useLocalGame';
 import { UpdateToast } from './components/UpdateToast';
+import { GuidedGame } from './components/GuidedGame';
 import { InviteDialog } from './components/InviteDialog';
 import { onInvite } from './native/invite';
 import { onGameCenterSignIn, syncGameCenter } from './native/gameCenter';
@@ -15,6 +16,7 @@ import { loadJSON, saveJSON } from './utils/storage';
 type Screen =
   | { kind: 'home' }
   | { kind: 'local'; name: string; baseCardsPerTeam: number; difficulty: BotDifficulty; resumeFrom?: GameState }
+  | { kind: 'guided'; name: string }
   | { kind: 'online-lobby'; name: string }
   | { kind: 'online-game'; name: string; roomCode: string; create: boolean };
 
@@ -96,6 +98,7 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
             resumeFrom: saved.state,
           })
         }
+        onGuided={(name) => setScreen({ kind: 'guided', name })}
         onGoOnline={(name) => setScreen({ kind: 'online-lobby', name })}
       />
     );
@@ -108,6 +111,16 @@ function Screens({ screen, setScreen }: { screen: Screen; setScreen: (s: Screen)
         baseCardsPerTeam={screen.baseCardsPerTeam}
         difficulty={screen.difficulty}
         resumeFrom={screen.resumeFrom}
+        onExit={() => setScreen({ kind: 'home' })}
+      />
+    );
+  }
+
+  if (screen.kind === 'guided') {
+    return (
+      <GuidedGame
+        name={screen.name}
+        onPlay={() => setScreen({ kind: 'local', name: screen.name, baseCardsPerTeam: 6, difficulty: 'rookie' })}
         onExit={() => setScreen({ kind: 'home' })}
       />
     );

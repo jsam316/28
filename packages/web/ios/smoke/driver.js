@@ -72,6 +72,15 @@ const steps = {
     const { sent } = await window.Capacitor.Plugins.GameCenter.report({ scores: [], achievements: [] });
     return `statistics shown, Game Center ${sent ? 'signed in' : 'signed out'}`;
   },
+  7: async () => {
+    (await until(() => button('How to play'))).click();
+    (await until(() => button('guided game'))).click();
+    (await until(() => button('Next'))).click();
+    (await until(() => button('Next'))).click();
+    (await until(() => button('Bid 16'))).click();
+    await until(() => has('secret trump suit'));
+    return 'guided game started';
+  },
 };
 
 try {

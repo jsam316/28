@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the iOS app, runs it in a simulator against a game server on this
-# machine, and checks solo play, saved games, online play, invite links and the
-# statistics screen. Used by the iOS workflow; needs macOS with Xcode. Run from the repository root after
+# machine, and checks solo play, saved games, online play, invite links, the
+# statistics screen and the guided game. Used by the iOS workflow; needs macOS with Xcode. Run from the repository root after
 # `npm ci` and building the engine and server. It edits the generated app
 # folder and Info.plist, so discard those changes if you run it on your own Mac.
 set -euo pipefail
@@ -40,7 +40,7 @@ prefs() {
 }
 
 failed=0
-for step in 1 2 3 4 5 6; do
+for step in 1 2 3 4 5 6 7; do
   xcrun simctl launch --terminate-running-process "$DEVICE" $APP_ID
   if [ "$step" = 5 ]; then
     sleep 5
